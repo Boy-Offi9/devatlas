@@ -117,8 +117,8 @@ describe("submission helpers (same vectors as the Go and Node validators)", () =
   it("builds a prefilled issue link GitHub’s form understands", () => {
     const u = new URL(issueUrl({ username: "ama", city: "Techiman", region: "Bono East" }, "me/repo"));
     expect(u.origin + u.pathname).toBe("https://github.com/me/repo/issues/new");
-    expect(Object.fromEntries(u.searchParams)).toEqual({ template: "add-me.yml", title: "Add me: ama", username: "ama", city: "Techiman", region: "Bono East" });
-    expect(new URL(removeUrl("ama", "me/repo")).searchParams.get("template")).toBe("remove-me.yml");
+    expect(Object.fromEntries(u.searchParams)).toEqual({ template: "add-me.yml", title: "Add me: ama", username: "ama", city: "Techiman", region: "Bono East", labels: "add-me" });
+    expect(new URL(removeUrl("ama", "me/repo")).searchParams.get("labels")).toBe("remove-me");
     expect(new URL(removeUrl(null, "me/repo")).searchParams.has("username")).toBe(false);
   });
   it("route #add-me", () => { expect(parseHash("#add-me", [])).toEqual({ kind: "add" }); expect(REGIONS).toHaveLength(16); });
