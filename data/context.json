@@ -1,0 +1,231 @@
+{
+  "source": "GitHub Innovation Graph",
+  "url": "https://innovationgraph.github.com/economies/gh",
+  "economy": "GH",
+  "latest": {
+    "year": 2026,
+    "quarter": 2
+  },
+  "developers": [
+    {
+      "y": 2020,
+      "q": 1,
+      "v": 42569
+    },
+    {
+      "y": 2020,
+      "q": 2,
+      "v": 49033
+    },
+    {
+      "y": 2020,
+      "q": 3,
+      "v": 55278
+    },
+    {
+      "y": 2020,
+      "q": 4,
+      "v": 59738
+    },
+    {
+      "y": 2021,
+      "q": 1,
+      "v": 64799
+    },
+    {
+      "y": 2021,
+      "q": 2,
+      "v": 70575
+    },
+    {
+      "y": 2021,
+      "q": 3,
+      "v": 76245
+    },
+    {
+      "y": 2021,
+      "q": 4,
+      "v": 82027
+    },
+    {
+      "y": 2022,
+      "q": 1,
+      "v": 90202
+    },
+    {
+      "y": 2022,
+      "q": 2,
+      "v": 98686
+    },
+    {
+      "y": 2022,
+      "q": 3,
+      "v": 108077
+    },
+    {
+      "y": 2022,
+      "q": 4,
+      "v": 115790
+    },
+    {
+      "y": 2023,
+      "q": 1,
+      "v": 130935
+    },
+    {
+      "y": 2023,
+      "q": 2,
+      "v": 143402
+    },
+    {
+      "y": 2023,
+      "q": 3,
+      "v": 153191
+    },
+    {
+      "y": 2023,
+      "q": 4,
+      "v": 160756
+    },
+    {
+      "y": 2024,
+      "q": 1,
+      "v": 171415
+    },
+    {
+      "y": 2024,
+      "q": 2,
+      "v": 182458
+    },
+    {
+      "y": 2024,
+      "q": 3,
+      "v": 193179
+    },
+    {
+      "y": 2024,
+      "q": 4,
+      "v": 205106
+    },
+    {
+      "y": 2025,
+      "q": 1,
+      "v": 223235
+    },
+    {
+      "y": 2025,
+      "q": 2,
+      "v": 244370
+    },
+    {
+      "y": 2025,
+      "q": 3,
+      "v": 273163
+    },
+    {
+      "y": 2025,
+      "q": 4,
+      "v": 297331
+    },
+    {
+      "y": 2026,
+      "q": 1,
+      "v": 328387
+    },
+    {
+      "y": 2026,
+      "q": 2,
+      "v": 367218
+    }
+  ],
+  "gitPushes": {
+    "latest": 688524,
+    "yearAgo": 354249
+  },
+  "repositories": {
+    "latest": 789110,
+    "yearAgo": 601220
+  },
+  "organizations": {
+    "latest": 16520,
+    "yearAgo": 13019
+  },
+  "languages": [
+    {
+      "name": "HTML",
+      "type": "markup",
+      "developers": 15129
+    },
+    {
+      "name": "JavaScript",
+      "type": "programming",
+      "developers": 13342
+    },
+    {
+      "name": "CSS",
+      "type": "markup",
+      "developers": 12973
+    },
+    {
+      "name": "TypeScript",
+      "type": "programming",
+      "developers": 6835
+    },
+    {
+      "name": "Python",
+      "type": "programming",
+      "developers": 6595
+    },
+    {
+      "name": "Shell",
+      "type": "programming",
+      "developers": 2726
+    },
+    {
+      "name": "Dockerfile",
+      "type": "programming",
+      "developers": 2477
+    },
+    {
+      "name": "Java",
+      "type": "programming",
+      "developers": 1696
+    },
+    {
+      "name": "C++",
+      "type": "programming",
+      "developers": 1530
+    },
+    {
+      "name": "Jupyter Notebook",
+      "type": "markup",
+      "developers": 1493
+    }
+  ],
+  "collaborators": [
+    {
+      "code": "US",
+      "weight": 3805
+    },
+    {
+      "code": "NG",
+      "weight": 2182
+    },
+    {
+      "code": "EU",
+      "weight": 1948
+    },
+    {
+      "code": "RW",
+      "weight": 1798
+    },
+    {
+      "code": "GB",
+      "weight": 1102
+    },
+    {
+      "code": "NL",
+      "weight": 709
+    }
+  ]
+}
