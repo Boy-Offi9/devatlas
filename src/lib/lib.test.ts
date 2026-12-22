@@ -113,6 +113,18 @@ describe("submission helpers (same vectors as the Go and Node validators)", () =
     for (const l of cases.plainLoginValid) expect(validLogin(l), l).toBe(true);
     for (const l of cases.plainLoginInvalid) expect(validLogin(l), l).toBe(false);
   });
+  it("says “#1 in <region>” for a region’s top developer and “Top 3” for 2nd/3rd", () => {
+    const dev = (login: string, followers: number, region: string) => ({ login, name: login, bio: "", city: "c", region, followers, repos: 1, url: `https://github.com/${login}` });
+    const big = Array.from({ length: 60 }, (_, i) => dev(`big${i}`, 10_000 - i, "Big"));     // 60 devs who outrank everyone in "Small"
+    const ds = { country: "Ghana", updated: "2026-12-22T00:00:00Z", regions: [
+      { name: "Big", count: 60, devs: big },
+      { name: "Small", count: 3, devs: [dev("first", 30, "Small"), dev("second", 20, "Small"), dev("third", 10, "Small")] },
+    ] };
+    const rk = buildRanking(ds);
+    expect(badgesFor(rk.byLogin.get("first")!, rk).map((b) => b.label)).toEqual(["#1 in Small"]);
+    expect(badgesFor(rk.byLogin.get("second")!, rk).map((b) => b.label)).toEqual(["Top 3 in Small"]);
+    expect(badgesFor(rk.byLogin.get("third")!, rk).map((b) => b.label)).toEqual(["Top 3 in Small"]);
+  });
   it("cleanCity", () => { for (const c of cases.cleanCity) expect(cleanCity(c.in), JSON.stringify(c.in)).toBe(c.out); });
   it("builds a prefilled issue link GitHub’s form understands", () => {
     const u = new URL(issueUrl({ username: "ama", city: "Techiman", region: "Bono East" }, "me/repo"));
