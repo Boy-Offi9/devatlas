@@ -1,0 +1,67 @@
+# "Add me" / "Remove me" issues → data/manual.json and data/exclude.json.
+#
+# SECURITY: issue text is attacker-controlled. It reaches the script only through environment
+# variables (never interpolated into a shell command), is parsed and validated in
+# scripts/lib/submission.mjs, and only validated values are written to data files.
+# An account can only be added/removed by an issue opened from that same account unless a
+# maintainer adds the `approved` label (only people with triage access can label).
+name: process submissions
+
+on:
+  issues:
+    types: [opened, edited, labeled]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency: submissions        # one at a time, so commits to the data files never race
+
+jobs:
+  process:
+    # run for add/remove issues; on "labeled" only when a maintainer approves
+    if: >
+      (contains(github.event.issue.labels.*.name, 'add-me') || contains(github.event.issue.labels.*.name, 'remove-me'))
+      && !contains(github.event.issue.labels.*.name, 'added')
+      && !contains(github.event.issue.labels.*.name, 'removed')
+      && (github.event.action != 'labeled' || github.event.label.name == 'approved')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: run
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_LABELS: ${{ toJSON(github.event.issue.labels.*.name) }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/process-submission.mjs
+
+      - name: commit data
+        if: steps.run.outputs.changed == 'true'
+        env:
+          LOGIN: ${{ steps.run.outputs.login }}
+          WHAT: ${{ steps.run.outputs.label }}
+          NUM: ${{ github.event.issue.number }}
+        run: |
+          git config user.name "devatlas-bot"
+          git config user.email "devatlas-bot@users.noreply.github.com"
+          git add data/manual.json data/exclude.json
+          git commit -m "data: ${WHAT} @${LOGIN} (#${NUM})"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push
+
+      - name: reply and label
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NUM: ${{ github.event.issue.number }}
+          LABEL: ${{ steps.run.outputs.label }}
+          CLOSE: ${{ steps.run.outputs.close }}
+        run: |
+          for l in added removed needs-review rejected approved; do gh label create "$l" --force >/dev/null 2>&1 || true; done
+          gh issue comment "$NUM" --body-file result.md
+          gh issue edit "$NUM" --add-label "$LABEL"
+          if [ "$CLOSE" = "true" ]; then gh issue close "$NUM" --reason completed; fi

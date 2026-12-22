@@ -1,0 +1,133 @@
+{
+ "normalizeLogin": [
+  {
+   "in": "octocat",
+   "out": "octocat"
+  },
+  {
+   "in": "@octocat",
+   "out": "octocat"
+  },
+  {
+   "in": "https://github.com/octocat",
+   "out": "octocat"
+  },
+  {
+   "in": "github.com/octocat/",
+   "out": "octocat"
+  },
+  {
+   "in": "  Octo-Cat  ",
+   "out": "Octo-Cat"
+  },
+  {
+   "in": "https://github.com/octocat?tab=repositories",
+   "out": "octocat"
+  },
+  {
+   "in": "-bad",
+   "out": null
+  },
+  {
+   "in": "bad-",
+   "out": null
+  },
+  {
+   "in": "a--b",
+   "out": null
+  },
+  {
+   "in": "",
+   "out": null
+  },
+  {
+   "in": "has space",
+   "out": null
+  },
+  {
+   "in": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "out": null
+  },
+  {
+   "in": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "out": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "in": "https://gitlab.com/octocat",
+   "out": null
+  }
+ ],
+ "plainLoginValid": [
+  "octocat",
+  "Octo-Cat",
+  "a",
+  "a-b-c",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "user123"
+ ],
+ "plainLoginInvalid": [
+  "-bad",
+  "bad-",
+  "a--b",
+  "",
+  "has space",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "ünïcode",
+  "a_b",
+  "a.b"
+ ],
+ "cleanCity": [
+  {
+   "in": "Tamale",
+   "out": "Tamale"
+  },
+  {
+   "in": "  Cape   Coast ",
+   "out": "Cape Coast"
+  },
+  {
+   "in": "Techiman, Bono East",
+   "out": "Techiman, Bono East"
+  },
+  {
+   "in": "Sekondi-Takoradi",
+   "out": "Sekondi-Takoradi"
+  },
+  {
+   "in": "Koforidua’s",
+   "out": "Koforidua’s"
+  },
+  {
+   "in": "Ödumase",
+   "out": "Ödumase"
+  },
+  {
+   "in": "Accra\nGhana",
+   "out": "Accra Ghana"
+  },
+  {
+   "in": "<script>alert(1)</script>",
+   "out": null
+  },
+  {
+   "in": "Accra; DROP TABLE",
+   "out": null
+  },
+  {
+   "in": "",
+   "out": null
+  },
+  {
+   "in": "   ",
+   "out": null
+  },
+  {
+   "in": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+   "out": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+  },
+  {
+   "in": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+   "out": null
+  }
+ ]
+}
