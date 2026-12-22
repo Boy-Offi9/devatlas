@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { ArrowDown, ArrowUp, Download, Search, UserPlus, X } from "lucide-react";
+import { ArrowDown, ArrowUp, Database, Download, Info, Cog, Search, UserPlus, X } from "lucide-react";
 import { THEMES, type Context, type Dataset, type Theme } from "./types";
 import { INLINE, loadContext, loadDataset } from "./lib/data";
 import { byRank, buildRanking } from "./lib/rank";
@@ -160,6 +160,12 @@ export default function App() {
     </section>
   );
 
+  const pageLink = (name: "about" | "method" | "dataset", label: string, Icon: typeof Info) => (
+    <a key={name} href={`#${name}`} className={view.kind === "page" && view.name === name ? "on" : ""}>
+      <Icon size={14} aria-hidden /><span>{label}</span>
+    </a>
+  );
+
   return (
     <>
       <header>
@@ -168,7 +174,11 @@ export default function App() {
           <button type="button" className="addbtn" onClick={() => go("#add-me")} aria-label="Add yourself" title="Add yourself">
             <UserPlus size={16} aria-hidden /><span>Add me</span>
           </button>
-          <nav><a href="#about">about</a><a href="#method">method</a><a href="#dataset">dataset</a></nav>
+          <nav aria-label="pages">
+            {pageLink("about", "about", Info)}
+            {pageLink("method", "method", Cog)}
+            {pageLink("dataset", "dataset", Database)}
+          </nav>
           <div className="themes" role="group" aria-label="theme">
             {THEMES.map((t) => (
               <button key={t} type="button" data-t={t} aria-label={`${t} theme`} title={`${t} theme`} aria-pressed={t === theme} onClick={() => setTheme(t)} />
@@ -176,6 +186,11 @@ export default function App() {
           </div>
         </div>
       </header>
+      <nav className="page-tabs" aria-label="pages">
+        {pageLink("about", "about", Info)}
+        {pageLink("method", "method", Cog)}
+        {pageLink("dataset", "dataset", Database)}
+      </nav>
 
       <section className="hero">
         <div className="stage">
@@ -214,6 +229,7 @@ export default function App() {
               <a className="toglobe" href="#all">back to the atlas</a>
             </div>
             {aboutSection(view.name as "about" | "method" | "dataset")}
+            {view.name === "about" && aboutSection("listed")}
           </div>
         )}
         {ds && ranking && view.kind !== "page" && (
@@ -255,13 +271,6 @@ export default function App() {
           )
         )}
       </section>
-
-      <div className="about">
-        {aboutSection("about")}
-        {aboutSection("method")}
-        {aboutSection("listed")}
-        {aboutSection("dataset")}
-      </div>
 
       <footer>devatlas · data from the public GitHub API{ds ? ` · snapshot ${stampOf(ds)}` : ""}</footer>
 

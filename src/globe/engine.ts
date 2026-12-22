@@ -43,6 +43,8 @@ export interface GlobeEngine {
   refreshColors(): void;
   focus(): void;
   unfocus(): void;
+  /** swing the globe towards a region (focused view) before its list scrolls in */
+  peek(name: string): void;
   destroy(): void;
   /** test hooks */
   _state: State;
@@ -278,6 +280,12 @@ export function createGlobe(canvas: HTMLCanvasElement, opts: GlobeOptions = {}):
     setFocused(true);
   }
   function unfocus() { st.tK = 1; st.tTilt = BASE_TILT; st.hover = null; setFocused(false); }
+  function peek(name: string) {
+    const g = REGION_GEO[name]; if (!g) return;
+    st.tRot = -g[1] * D + Math.round((st.rot + g[1] * D) / (2 * Math.PI)) * 2 * Math.PI;
+    st.tTilt = g[0] * D;
+    st.active = name;
+  }
 
   // ---------- input ----------
   const local = (e: PointerEvent): [number, number] => {
@@ -349,7 +357,7 @@ export function createGlobe(canvas: HTMLCanvasElement, opts: GlobeOptions = {}):
     setRegions(list) { st.regions = list; },
     setActive(name) { st.active = name; },
     refreshColors: readColors,
-    focus, unfocus,
+    focus, unfocus, peek,
     destroy() {
       dead = true; cancelAnimationFrame(raf); ro?.disconnect();
       canvas.removeEventListener("pointerdown", onDown);

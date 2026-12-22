@@ -80,6 +80,11 @@ header nav a {
   text-decoration: none; margin-left: 16px;
 }
 header nav a:hover { color: var(--ink); }
+header nav a { display: inline-flex; align-items: center; gap: 5px; }
+header nav a.on { color: var(--hot); }
+
+/* mobile page tabs — the header nav is icon-only there, so give the pages a proper strip */
+.page-tabs { display: none; }
 .themes { display: flex; gap: 7px; }
 .themes button {
   width: 16px; height: 16px; border-radius: 50%; cursor: pointer; padding: 0;
@@ -112,7 +117,7 @@ header nav a:hover { color: var(--ink); }
 }
 .hero .sub { text-wrap: balance; font-family: var(--mono); font-size: 12.5px; color: var(--ink-3); margin-top: 14px; }
 .globe-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 18px; }
-#globe { display: block; width: min(460px, 94vw); height: auto; aspect-ratio: 1; cursor: grab; touch-action: pan-y; }
+#globe { display: block; width: min(460px, 94vw); height: auto; aspect-ratio: 1; cursor: grab; touch-action: none; }
 #globe.dragging { cursor: grabbing; }
 #globe.pointer { cursor: pointer; }
 .globe-ctl {
@@ -222,6 +227,17 @@ footer {
   .hero .kicker { font-size: 10px; letter-spacing: .12em; margin-bottom: 18px; }
   header { padding: 0 16px; }
   header nav { display: none; }
+  .page-tabs {
+    display: flex; gap: 10px; justify-content: center;
+    padding: 10px 16px 0; margin-bottom: -10px;
+  }
+  .page-tabs a {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 13px; border: 1px solid var(--line-strong); border-radius: 999px;
+    font-family: var(--mono); font-size: 12px; color: var(--ink-2); text-decoration: none;
+    background: var(--paper);
+  }
+  .page-tabs a.on { color: var(--hot); border-color: var(--hot); }
   .row .rank { font-size: 20px; }
 }
 @media (min-width: 900px) {

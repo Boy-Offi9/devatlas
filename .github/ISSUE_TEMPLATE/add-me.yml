@@ -1,35 +1,32 @@
-name: Add me to devatlas
-description: Get listed even if your GitHub profile doesn’t mention your city or region
-title: "Add me: "
+name: Add me to the index
+description: Get yourself listed in devatlas — verified against your own GitHub account.
 labels: ["add-me"]
 body:
   - type: markdown
     attributes:
       value: |
-        devatlas finds developers from the location written on their GitHub profile. If yours is empty, vague
-        or says something else, tell us where you are and you’ll be listed under that city and region.
-
-        A bot checks that **this issue is opened by the account you’re adding** (that’s how we know it’s really you),
-        then lists you within a few minutes. Your listing is marked “self-added location”.
+        Thanks for adding yourself! A workflow checks that this issue was opened **by the
+        same account** you're naming — that's the proof it's really you. Self-added entries
+        are marked "location added by the developer".
   - type: input
     id: username
     attributes:
       label: GitHub username
-      description: Just the username, e.g. `octocat`.
-      placeholder: octocat
+      description: Just the username, no @ — e.g. `octocat`. Must be your own account.
     validations:
       required: true
   - type: input
     id: city
     attributes:
       label: City or town
-      placeholder: Techiman
+      description: Letters only, up to 60 characters — e.g. `Kumasi`.
     validations:
       required: true
   - type: dropdown
     id: region
     attributes:
       label: Region
+      description: Which of Ghana's 16 regions is that city in?
       options:
         - Ahafo
         - Ashanti
@@ -54,5 +51,5 @@ body:
     attributes:
       label: Consent
       options:
-        - label: I’m happy for my public GitHub profile (name, bio, followers, repositories) to be shown on devatlas, and I understand I can opt out any time with a “Remove me” issue.
+        - label: I'm happy for my public GitHub profile (name, followers, repos, languages) to appear in the index.
           required: true

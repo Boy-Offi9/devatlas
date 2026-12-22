@@ -17,7 +17,13 @@ export function Globe({ regions, active, theme, onSelect }: Props) {
   select.current = onSelect;
 
   useEffect(() => {
-    const e = createGlobe(canvas.current!, { onSelect: (n) => select.current(n), onFocusChange: setFocused });
+    const e = createGlobe(canvas.current!, {
+      onSelect: (n) => {
+        e.peek(n);                       // swing to the region first — the list scrolls in after
+        setTimeout(() => select.current(n), 420);
+      },
+      onFocusChange: setFocused,
+    });
     engine.current = e;
     return () => { e.destroy(); engine.current = null; };
   }, []);

@@ -1,17 +1,17 @@
-name: Remove me from devatlas
-description: Opt out — you won’t be listed again, even if your profile mentions Ghana
-title: "Remove me: "
+name: Remove me from the index
+description: Opt out — your profile stops appearing and stays out of future sweeps.
 labels: ["remove-me"]
 body:
   - type: markdown
     attributes:
       value: |
-        Open this issue **from the account you want removed**. A bot removes the profile and adds the username to an
-        opt-out list, so the weekly location search never lists it again. It disappears from the site on the next deploy.
+        Open this from the account you want removed — the workflow verifies the issue author
+        matches the username below. Your entry is deleted and the login is added to an
+        exclusion list, so future weekly sweeps won't list it again.
   - type: input
     id: username
     attributes:
       label: GitHub username
-      placeholder: octocat
+      description: The account to remove. Must be your own.
     validations:
       required: true
