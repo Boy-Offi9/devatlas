@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" data-theme="paper">
+<head>
+<meta charset="utf-8">
+<title>devatlas — the developer atlas</title>
+<meta name="claude:search" content="devatlas is an interactive atlas of Ghanaian developers drawn from public GitHub profiles. Spin a dotted globe, zoom into Ghana, pick one of 16 regions and browse developers ranked by followers. Tap anyone for a stat card with their rank and percentile. It has five colour themes and a search box that understands followers and repos filters.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://avatars.githubusercontent.com">
+<link rel="dns-prefetch" href="https://github.com">
+<meta name="theme-color" content="#faf7f2">
+<meta name="description" content="An open index of where developers build. Ghana’s developers ranked by region, from public GitHub data. No sign-in, no tracking.">
+<script>
+  // apply the theme before first paint (no flash): ?theme= → saved → light/dark setting
+  try {
+    var t = new URLSearchParams(location.search).get("theme") || localStorage.getItem("devatlas-theme");
+    if (!/^(paper|archive|night|blue|pink)$/.test(t)) t = matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "paper";
+    document.documentElement.dataset.theme = t;
+  } catch (e) {}
+</script>
+</head>
+<body>
+<div id="root"></div>
+<noscript><p style="padding:24px;font-family:monospace">devatlas needs JavaScript to draw the globe and filter the index.</p></noscript>
+<script type="module" src="/src/main.tsx"></script>
+</body>
+</html>
