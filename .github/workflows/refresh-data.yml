@@ -1,0 +1,49 @@
+# Re-index GitHub every Monday and commit the new dataset. Vercel redeploys on
+# the commit, so the live site stays current with no manual work.
+#
+# Setup (once): repo → Settings → Secrets → Actions → add INDEXER_TOKEN, a
+# GitHub personal access token (no scopes needed). Without it the job falls
+# back to the built-in token, which has a much smaller hourly quota and may not
+# finish a full sweep — in that case it aborts and leaves the old data alone.
+name: refresh data
+
+on:
+  schedule:
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: refresh-data
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: national context (GitHub Innovation Graph — no token needed)
+        run: node scripts/fetch-innovation-graph.mjs
+      - name: vet + test
+        run: go vet ./indexer && go test ./indexer
+      - name: index
+        working-directory: indexer
+        env:
+          GITHUB_TOKEN: ${{ secrets.INDEXER_TOKEN || secrets.GITHUB_TOKEN }}
+        # -min makes a bad sweep fail instead of overwriting good data
+        run: go run . -top 5 -min 150 -out ../data/gh.json
+      - name: commit
+        run: |
+          if git diff --quiet -- data/; then echo "no changes"; exit 0; fi
+          git config user.name "devatlas-bot"
+          git config user.email "devatlas-bot@users.noreply.github.com"
+          git add data/gh.json data/context.json
+          git commit -m "data: refresh $(date -u +%F)"
+          git push

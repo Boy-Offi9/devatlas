@@ -1,0 +1,178 @@
+{
+  "country": "Ghana",
+  "updated": "2026-12-13T04:50:53.512128478Z",
+  "regions": [
+    {
+      "name": "Upper West",
+      "count": 8,
+      "devs": [
+        {
+          "login": "yussifm",
+          "name": "yussif mohammed",
+          "bio": "Full-stack developer from Ghana 🇬🇭 | Passionate about building scalable web \u0026 mobile apps, game development, and system solutions | Turning ideas into reality",
+          "city": "Wa",
+          "region": "Upper West",
+          "followers": 77,
+          "repos": 214,
+          "url": "https://github.com/yussifm"
+        },
+        {
+          "login": "devjimah",
+          "name": "Jimah Abraham Zorwi",
+          "bio": "An engineer who builds what is scalable and user-centered.",
+          "city": "Wa",
+          "region": "Upper West",
+          "followers": 59,
+          "repos": 45,
+          "url": "https://github.com/devjimah"
+        },
+        {
+          "login": "bayorwor",
+          "name": "bayorwor",
+          "bio": "Lead Senior Software Engineer",
+          "city": "Wa",
+          "region": "Upper West",
+          "followers": 52,
+          "repos": 107,
+          "url": "https://github.com/bayorwor"
+        },
+        {
+          "login": "Abdul-Gafur",
+          "name": "Abdul-Gafur",
+          "bio": "I am a dedicated software engineer with experience in cloud solutions, full-stack\r\ndevelopment, and technical facilitation.",
+          "city": "Wa",
+          "region": "Upper West",
+          "followers": 16,
+          "repos": 44,
+          "url": "https://github.com/Abdul-Gafur"
+        },
+        {
+          "login": "RaqDeku",
+          "name": "Raquib Saabit",
+          "bio": "Backend Web Developer \u0026 An aviation Enthusiast",
+          "city": "Wa",
+          "region": "Upper West",
+          "followers": 16,
+          "repos": 23,
+          "url": "https://github.com/RaqDeku"
+        },
+        {
+          "login": "devanthony17",
+          "name": "ANTHONY  YIRINOBA",
+          "bio": "I'm Anthony Yirinoba, a passionate Software Engineer and technology enthusiast from Ghana, focused on building scalable software solutions and using technology",
+          "city": "Wa",
+          "region": "Upper West",
+          "followers": 2,
+          "repos": 53,
+          "url": "https://github.com/devanthony17"
+        },
+        {
+          "login": "iamjimah",
+          "name": "Abraham Jimah Zorwi",
+          "bio": "I am a dreamer, I believe if You can imagine it, You can achieve it.",
+          "city": "Wa",
+          "region": "Upper West",
+          "followers": 2,
+          "repos": 29,
+          "url": "https://github.com/iamjimah"
+        },
+        {
+          "login": "Ccroxx1",
+          "name": "Prosper Sasuu",
+          "bio": "Android \u0026 Web Developer | Flutter • Kotlin • PHP • JavaScript | Building practical software \u0026 open-source projects 🇬🇭",
+          "city": "Wa",
+          "region": "Upper West",
+          "followers": 2,
+          "repos": 8,
+          "url": "https://github.com/Ccroxx1"
+        }
+      ]
+    },
+    {
+      "name": "Volta",
+      "count": 8,
+      "devs": [
+        {
+          "login": "Zormelo-Alex",
+          "name": "Dodz.i",
+          "bio": "Software Engineer | Full-Stack Dev | Web3 Enthusiast | Passionate about building impactful, scalable solutions across Web, Mobile \u0026 Blockchain.",
+          "city": "Ho",
+          "region": "Volta",
+          "followers": 19,
+          "repos": 57,
+          "url": "https://github.com/Zormelo-Alex"
+        },
+        {
+          "login": "Quekuhandsome",
+          "name": "Wonder",
+          "bio": "AWS Certified Cloud Practitioner | Associate  CYBEROPS | Software Dev.",
+          "city": "Ho",
+          "region": "Volta",
+          "followers": 13,
+          "repos": 25,
+          "url": "https://github.com/Quekuhandsome"
+        },
+        {
+          "login": "rex-selase1",
+          "name": "codebloodedgangster",
+          "bio": "I am a software developer",
+          "city": "Ho",
+          "region": "Volta",
+          "followers": 11,
+          "repos": 28,
+          "url": "https://github.com/rex-selase1"
+        },
+        {
+          "login": "Larry-lingston",
+          "name": "Larry Lingston",
+          "bio": "Just A Beginner",
+          "city": "Ho",
+          "region": "Volta",
+          "followers": 11,
+          "repos": 24,
+          "url": "https://github.com/Larry-lingston"
+        },
+        {
+          "login": "maulydev",
+          "name": "Mauly dotDev",
+          "bio": "👋 Hi there!\r\n\r\n💻 Coding | 🌱 Learning | 🚀 Exploring\r\n\r\nTech: Python, Django, JavaScript, React, Next JS",
+          "city": "Ho",
+          "region": "Volta",
+          "followers": 9,
+          "repos": 41,
+          "url": "https://github.com/maulydev"
+        },
+        {
+          "login": "Agascoss",
+          "name": "Daniel Kwaku Agadzi",
+          "bio": "Software engineering student at ALX. Passionate about developing user-friendly software and always learning new technologies. Seeking opportunities.",
+          "city": "Ho",
+          "region": "Volta",
+          "followers": 9,
+          "repos": 22,
+          "url": "https://github.com/Agascoss"
+        },
+        {
+          "login": "Seth-19",
+          "name": "Seth Mawunya",
+          "bio": "Computer Science Student || Rebel \r\n@HTUAxlr8\r\n 🤗 || Problem Solving  My Hobby🔝 || Tech Enthusiast || Upcoming Full Stack Engineer😎||Young  Philanthropist🙇",
+          "city": "Ho",
+          "region": "Volta",
+          "followers": 8,
+          "repos": 14,
+          "url": "https://github.com/Seth-19"
+        },
+        {
+          "login": "kwamepeace",
+          "name": "Elvis Ofori Nkrumah",
+          "bio": "Doctor of Pharmacy (PharmD) graduate and full-stack software developer based in Ghana. Co-founder and CTO at DFX, building digital health tools, offline-first p",
+          "city": "Ho",
+          "region": "Volta",
+          "followers": 6,
+          "repos": 29,
+          "url": "https://github.com/kwamepeace"
+        }
+      ]
+    }
+  ]
+}
