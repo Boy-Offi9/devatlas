@@ -43,7 +43,7 @@ describe("routes", () => {
     expect(parseHash("#bono-east", names)).toEqual({ kind: "region", name: "Bono East" });
     expect(parseHash(devHash("Ama"), names)).toEqual({ kind: "dev", login: "ama" });
     expect(parseHash("", names)).toEqual({ kind: "all" });
-    expect(parseHash("#method", names)).toEqual({ kind: "anchor" });
+    expect(parseHash("#method", names)).toEqual({ kind: "page", name: "method" });
     expect(parseHash("#nonsense", names)).toBeNull();
   });
 });

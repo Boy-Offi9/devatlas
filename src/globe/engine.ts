@@ -297,10 +297,11 @@ export function createGlobe(canvas: HTMLCanvasElement, opts: GlobeOptions = {}):
     return gz > 0.05 && Math.hypot(gx - x, gy - y) < 30;
   };
 
-  let down: { x: number; y: number; rot: number; moved: boolean } | null = null;
+  let down: { x: number; y: number; rot: number; tilt: number; moved: boolean } | null = null;
+  const TILT_MIN = -1.15, TILT_MAX = 0.9;      // keep the poles/glance angles sane
   const onDown = (e: PointerEvent) => {
     const [x, y] = local(e);
-    down = { x, y, rot: st.rot, moved: false };
+    down = { x, y, rot: st.rot, tilt: st.tTilt, moved: false };
     st.dragging = !st.focused;
     if (st.focused) st.hover = regionAt(x, y)?.name ?? null;   // touch has no hover: show the label on press
     canvas.setPointerCapture?.(e.pointerId);
@@ -310,7 +311,11 @@ export function createGlobe(canvas: HTMLCanvasElement, opts: GlobeOptions = {}):
     const [x, y] = local(e);
     if (down) {
       if (Math.hypot(x - down.x, y - down.y) > 4) down.moved = true;
-      if (!st.focused) st.rot = down.rot + (x - down.x) * 0.01;
+      if (!st.focused) {
+        st.rot = down.rot + (x - down.x) * 0.01;
+        st.tilt = Math.max(TILT_MIN, Math.min(TILT_MAX, down.tilt + (y - down.y) * 0.008));
+        st.tTilt = st.tilt;                     // keep the easing target under the finger
+      }
       return;
     }
     const hit = st.focused ? regionAt(x, y) : null;

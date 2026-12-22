@@ -1,8 +1,19 @@
 # devatlas
 
-An open index of where developers build — **Ghana only, for now**. Developers are
+[![ci](https://github.com/Boy-Offi9/devatlas/actions/workflows/ci.yml/badge.svg)](https://github.com/Boy-Offi9/devatlas/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![data](https://img.shields.io/badge/backend-none-8b95a5.svg)
+![tracking](https://img.shields.io/badge/tracking-none-8b95a5.svg)
+
+An open index of where developers build — **Ghana first**. Developers are
 ranked by region from public GitHub data. No backend, no sign-in, no tracking.
 Spin the globe, click Ghana to zoom in, pick a region, tap anyone for their stat card.
+
+The app is deliberately built around an "economy" concept rather than hard-coding
+one country: the national-context tab already reads any Innovation Graph economy
+(`ECONOMY=KE npm run context`), and widening the index to another country means
+adding its cities and region centres — the roadmap lives in
+[`docs/research.md`](docs/research.md).
 
 ```
 src/                React 19 + TypeScript app (Vite)
@@ -129,3 +140,8 @@ into `public/` first). Add an `INDEXER_TOKEN` repo secret and
 - Followers measure popularity, not skill; only public profiles with a location appear.
 - The Ghana outline and region centres on the globe are hand-placed approximations.
 - Land is Natural Earth 110m (`src/globe/land.ts`).
+
+## License
+
+MIT — see [LICENSE](LICENSE). The underlying profile data belongs to the individual
+GitHub users; be decent about how you reuse it.

@@ -15,7 +15,7 @@ import { RegionInsights } from "./components/RegionInsights";
 import { activity, concentration, joinedByYear, regionInsight } from "./lib/insights";
 import { computeStats } from "./lib/stats";
 
-type View = { kind: "all" } | { kind: "region"; name: string };
+type View = { kind: "all" } | { kind: "region"; name: string } | { kind: "page"; name: string };
 
 const go = (hash: string) => { location.hash = hash; };
 const stampOf = (ds: Dataset) => new Date(ds.updated).toISOString().slice(0, 10);
@@ -52,7 +52,7 @@ export default function App() {
       if (r.kind === "add") { setAdding(true); setDevLogin(null); return; }
       setAdding(false);
       if (r.kind === "dev") { setDevLogin(ranking.byLogin.has(r.login) ? r.login : null); return; }
-      if (r.kind === "anchor") { if (initial) setView({ kind: "all" }); return; }
+      if (r.kind === "page") { setDevLogin(null); setView(r); window.scrollTo({ top: 0 }); return; }
       setDevLogin(null);
       setView(r);
     };
@@ -122,6 +122,44 @@ export default function App() {
   const at = dev ? list.findIndex((d) => d.login === dev.login) : -1;
   const nav = (dir: -1 | 1) => { const n = list[at + dir]; if (n) go(devHash(n.login)); };
 
+  // the about/method/dataset paragraphs render twice: inline at the bottom of the
+  // main page, and as standalone pages via #about / #method / #dataset
+  const aboutSection = (id: "about" | "method" | "listed" | "dataset") => (
+    <section id={id}>
+      {id === "about" && (
+        <>
+          <h3>about</h3>
+          <p>devatlas is an open index of where developers build, starting with Ghana’s 16 administrative regions. There is no sign-in and no tracking: the whole dataset is one static file and every query runs in your browser.</p>
+        </>
+      )}
+      {id === "method" && (
+        <>
+          <h3>method</h3>
+          <p>A small Go indexer searches the public GitHub API for users by city, maps each city to its administrative region, ranks them by followers and fetches full profiles for the top few per city. Profiles are de-duplicated across cities, and any profile whose free-text location does not read as Ghana is dropped.</p>
+          <p>Followers are a popularity signal, not a measure of skill, and only public profiles that list a location can appear. Treat the ranking as a starting point for discovery, not a verdict.</p>
+        </>
+      )}
+      {id === "listed" && (
+        <>
+          <h3>get listed · or not</h3>
+          <p>People are found from the location on their public GitHub profile. If yours is empty or vague, <button type="button" className="linklike" onClick={() => go("#add-me")}>add yourself</button> and say where you are — a bot checks the request comes from your own account and lists you as “self-added location”. If you’d rather not be listed at all, open a “Remove me” issue and you’ll stay off the list.</p>
+        </>
+      )}
+      {id === "dataset" && (
+        <>
+          <h3>dataset</h3>
+          <p>
+            {ranking && ds ? `${ranking.all.length.toLocaleString()} developers across ${ds.regions.length} regions, snapshot ${stampOf(ds)}. ` : ""}
+            {INLINE
+              ? "This copy of the page has the dataset bundled in; the full site offers it as a JSON download. "
+              : <><a href={`${import.meta.env.BASE_URL}data/gh.json`} download="devatlas-ghana.json"><Download size={14} aria-hidden />Download the JSON</a>. </>}
+            Free to reuse; the underlying profile data belongs to the individual GitHub users.
+          </p>
+        </>
+      )}
+    </section>
+  );
+
   return (
     <>
       <header>
@@ -169,7 +207,16 @@ export default function App() {
       <section className="region" id="region" aria-live="polite">
         {error && <div className="meta">dataset failed to load: {error}</div>}
         {!ds && !error && <div className="meta">loading the atlas…</div>}
-        {ds && ranking && (
+        {ds && ranking && view.kind === "page" && (
+          <div className="about">
+            <div className="topline" style={{ marginTop: 0, marginBottom: 14 }}>
+              <div className="kicker">devatlas · {view.name}</div>
+              <a className="toglobe" href="#all">back to the atlas</a>
+            </div>
+            {aboutSection(view.name as "about" | "method" | "dataset")}
+          </div>
+        )}
+        {ds && ranking && view.kind !== "page" && (
           searching ? (
             <>
               <div className="topline"><div className="kicker">region index · ghana</div><button type="button" className="toglobe" onClick={toGlobe}><ArrowUp size={13} aria-hidden />globe</button></div>
@@ -210,29 +257,10 @@ export default function App() {
       </section>
 
       <div className="about">
-        <section id="about">
-          <h3>about</h3>
-          <p>devatlas is an open index of where developers build, starting with Ghana’s 16 administrative regions. There is no sign-in and no tracking: the whole dataset is one static file and every query runs in your browser.</p>
-        </section>
-        <section id="method">
-          <h3>method</h3>
-          <p>A small Go indexer searches the public GitHub API for users by city, maps each city to its administrative region, ranks them by followers and fetches full profiles for the top few per city. Profiles are de-duplicated across cities, and any profile whose free-text location does not read as Ghana is dropped.</p>
-          <p>Followers are a popularity signal, not a measure of skill, and only public profiles that list a location can appear. Treat the ranking as a starting point for discovery, not a verdict.</p>
-        </section>
-        <section id="listed">
-          <h3>get listed · or not</h3>
-          <p>People are found from the location on their public GitHub profile. If yours is empty or vague, <button type="button" className="linklike" onClick={() => go("#add-me")}>add yourself</button> and say where you are — a bot checks the request comes from your own account and lists you as “self-added location”. If you’d rather not be listed at all, open a “Remove me” issue and you’ll stay off the list.</p>
-        </section>
-        <section id="dataset">
-          <h3>dataset</h3>
-          <p>
-            {ranking && ds ? `${ranking.all.length.toLocaleString()} developers across ${ds.regions.length} regions, snapshot ${stampOf(ds)}. ` : ""}
-            {INLINE
-              ? "This copy of the page has the dataset bundled in; the full site offers it as a JSON download. "
-              : <><a href={`${import.meta.env.BASE_URL}data/gh.json`} download="devatlas-ghana.json"><Download size={14} aria-hidden />Download the JSON</a>. </>}
-            Free to reuse; the underlying profile data belongs to the individual GitHub users.
-          </p>
-        </section>
+        {aboutSection("about")}
+        {aboutSection("method")}
+        {aboutSection("listed")}
+        {aboutSection("dataset")}
       </div>
 
       <footer>devatlas · data from the public GitHub API{ds ? ` · snapshot ${stampOf(ds)}` : ""}</footer>

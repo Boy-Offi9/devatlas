@@ -8,15 +8,15 @@ export type Route =
   | { kind: "region"; name: string }
   | { kind: "dev"; login: string }
   | { kind: "add" }
-  | { kind: "anchor" };
+  | { kind: "page"; name: string };
 
-const ANCHORS = new Set(["about", "method", "dataset"]);
+const PAGES = new Set(["about", "method", "dataset"]);
 
 export function parseHash(hash: string, regionNames: string[]): Route | null {
   const h = decodeURIComponent(hash.replace(/^#/, "")).toLowerCase();
   if (!h || h === "all") return { kind: "all" };
   if (h === "add-me") return { kind: "add" };
-  if (ANCHORS.has(h)) return { kind: "anchor" };
+  if (PAGES.has(h)) return { kind: "page", name: h as "about" | "method" | "dataset" };
   if (h.startsWith("dev-") && h.length > 4) return { kind: "dev", login: h.slice(4) };
   const region = regionNames.find((n) => slug(n) === h);
   return region ? { kind: "region", name: region } : null;
