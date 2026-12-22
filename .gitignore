@@ -1,0 +1,6 @@
+node_modules/
+dist/
+dist-artifact/
+public/data/
+data/gh-test.json
+*.local

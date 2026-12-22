@@ -1,0 +1,17 @@
+name: Remove me from devatlas
+description: Opt out — you won’t be listed again, even if your profile mentions Ghana
+title: "Remove me: "
+labels: ["remove-me"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Open this issue **from the account you want removed**. A bot removes the profile and adds the username to an
+        opt-out list, so the weekly location search never lists it again. It disappears from the site on the next deploy.
+  - type: input
+    id: username
+    attributes:
+      label: GitHub username
+      placeholder: octocat
+    validations:
+      required: true

@@ -1,0 +1,58 @@
+name: Add me to devatlas
+description: Get listed even if your GitHub profile doesn’t mention your city or region
+title: "Add me: "
+labels: ["add-me"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        devatlas finds developers from the location written on their GitHub profile. If yours is empty, vague
+        or says something else, tell us where you are and you’ll be listed under that city and region.
+
+        A bot checks that **this issue is opened by the account you’re adding** (that’s how we know it’s really you),
+        then lists you within a few minutes. Your listing is marked “self-added location”.
+  - type: input
+    id: username
+    attributes:
+      label: GitHub username
+      description: Just the username, e.g. `octocat`.
+      placeholder: octocat
+    validations:
+      required: true
+  - type: input
+    id: city
+    attributes:
+      label: City or town
+      placeholder: Techiman
+    validations:
+      required: true
+  - type: dropdown
+    id: region
+    attributes:
+      label: Region
+      options:
+        - Ahafo
+        - Ashanti
+        - Bono
+        - Bono East
+        - Central
+        - Eastern
+        - Greater Accra
+        - Northern
+        - North East
+        - Oti
+        - Savannah
+        - Upper East
+        - Upper West
+        - Volta
+        - Western
+        - Western North
+    validations:
+      required: true
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Consent
+      options:
+        - label: I’m happy for my public GitHub profile (name, bio, followers, repositories) to be shown on devatlas, and I understand I can opt out any time with a “Remove me” issue.
+          required: true
