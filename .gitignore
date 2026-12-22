@@ -4,3 +4,5 @@ dist-artifact/
 public/data/
 data/gh-test.json
 *.local
+
+.env.artifact
