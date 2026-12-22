@@ -30,11 +30,11 @@ export interface Submission { username: string; city: string; region: string }
 
 /** GitHub issue forms prefill from query parameters named after the field ids */
 export function issueUrl(s: Submission, repo = SUBMIT_REPO): string {
-  const q = new URLSearchParams({ template: "add-me.yml", title: `Add me: ${s.username}`, username: s.username, city: s.city, region: s.region });
+  const q = new URLSearchParams({ template: "add-me.yml", title: `Add me: ${s.username}`, username: s.username, city: s.city, region: s.region, labels: "add-me" });
   return `https://github.com/${repo}/issues/new?${q}`;
 }
 export function removeUrl(username: string | null, repo = SUBMIT_REPO): string {
-  const q = new URLSearchParams({ template: "remove-me.yml", title: `Remove me${username ? `: ${username}` : ""}`, ...(username ? { username } : {}) });
+  const q = new URLSearchParams({ template: "remove-me.yml", title: `Remove me${username ? `: ${username}` : ""}`, ...(username ? { username } : {}), labels: "remove-me" });
   return `https://github.com/${repo}/issues/new?${q}`;
 }
 
