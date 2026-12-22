@@ -161,7 +161,7 @@ export default function App() {
   );
 
   const pageLink = (name: "about" | "method" | "dataset", label: string, Icon: typeof Info) => (
-    <a key={name} href={`#${name}`} className={view.kind === "page" && view.name === name ? "on" : ""}>
+    <a key={name} href={`#${name}`} aria-current={view.kind === "page" && view.name === name ? "page" : undefined} className={view.kind === "page" && view.name === name ? "on" : ""}>
       <Icon size={14} aria-hidden /><span>{label}</span>
     </a>
   );

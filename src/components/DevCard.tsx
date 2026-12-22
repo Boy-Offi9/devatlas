@@ -111,7 +111,7 @@ export function DevCard({ dev, ranking, onClose, onNav, hasPrev, hasNext, positi
 
       {badges.length > 0 && (
         <div className="badges" aria-label="highlights">
-          {badges.map((b) => { const Icon = BADGE_ICON[b.icon]; return <span key={b.key}><Icon size={13} aria-hidden />{b.label}</span>; })}
+          {badges.map((b) => { const Icon = BADGE_ICON[b.icon]; return <span key={b.key} data-b={b.icon}><Icon size={13} aria-hidden />{b.label}</span>; })}
         </div>
       )}
 

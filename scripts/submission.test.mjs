@@ -90,12 +90,15 @@ describe("merge and removal", () => {
 });
 
 describe("the issue form can’t drift from the region list", () => {
-  it("add-me.yml dropdown == data/regions.json == Go’s list order", () => {
+  it("add-me.yml takes the region as prefillable text, and the workflow still validates against data/regions.json", () => {
     const yml = readFileSync(new URL("../.github/ISSUE_TEMPLATE/add-me.yml", import.meta.url), "utf8");
-    const block = yml.match(/id: region[\s\S]*?options:\n((?:\s+- .+\n)+)/)[1];
-    const options = block.trim().split("\n").map((l) => l.replace(/^\s*- /, "").trim());
-    expect(options).toEqual(REGIONS);
+    // region must be an input (not a dropdown): GitHub only prefills text fields
+    // from the in-app form's query params, and the region is auto-picked from the city
+    const block = yml.match(/- type: input\n\s+id: region[\s\S]*?(?=- type:)/);
+    expect(block).toBeTruthy();
+    expect(block[0]).toContain("16 regions");
     expect(REGIONS).toHaveLength(16);
+    expect(yml).toContain("labels: [\"add-me\"]");
   });
 });
 

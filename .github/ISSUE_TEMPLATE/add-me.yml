@@ -22,28 +22,11 @@ body:
       description: Letters only, up to 60 characters — e.g. `Kumasi`.
     validations:
       required: true
-  - type: dropdown
+  - type: input
     id: region
     attributes:
       label: Region
-      description: Which of Ghana's 16 regions is that city in?
-      options:
-        - Ahafo
-        - Ashanti
-        - Bono
-        - Bono East
-        - Central
-        - Eastern
-        - Greater Accra
-        - Northern
-        - North East
-        - Oti
-        - Savannah
-        - Upper East
-        - Upper West
-        - Volta
-        - Western
-        - Western North
+      description: One of Ghana's 16 regions, e.g. `Bono East` — usually filled in for you from your city. A typo gets the issue rejected with a note, so copy the name exactly.
     validations:
       required: true
   - type: checkboxes

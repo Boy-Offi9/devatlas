@@ -45,6 +45,9 @@ if (removing) {
   const r = evaluateAdd({ body, author, ghUser: user, approved, existing: manual, issue });
   status = r.status; login = r.entry?.login ?? candidate ?? "";
   if (r.entry) {
+    // keep the shipped copy useful until the next full sweep: store what the
+    // validation call already fetched so sync-data.mjs can ship real numbers
+    if (user) { r.entry.name = user.name ?? r.entry.login; r.entry.followers = user.followers ?? 0; r.entry.repos = user.public_repos ?? 0; r.entry.id = user.id; }
     manual = mergeManual(manual, r.entry);
     writeJSON(MANUAL, manual);
     changed = true; close = true; label = "added";
