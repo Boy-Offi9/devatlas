@@ -52,7 +52,13 @@ export default function App() {
       if (r.kind === "add") { setAdding(true); setDevLogin(null); return; }
       setAdding(false);
       if (r.kind === "dev") { setDevLogin(ranking.byLogin.has(r.login) ? r.login : null); return; }
-      if (r.kind === "page") { setDevLogin(null); setView(r); window.scrollTo({ top: 0 }); return; }
+      if (r.kind === "page") {
+        setDevLogin(null); setView(r);
+        // the page renders under the hero, so bring it into view (scrolling to the top would show only the hero)
+        // first load (a shared /#dataset link) jumps instantly — a smooth scroll gets cut short while the page is still settling
+        setTimeout(() => document.getElementById("region")?.scrollIntoView({ behavior: initial ? "instant" : "smooth", block: "start" }), 0);
+        return;
+      }
       setDevLogin(null);
       setView(r);
     };
@@ -64,6 +70,7 @@ export default function App() {
 
   const query = useMemo(() => parseQuery(q), [q]);
   const searching = !isEmpty(query);
+  const showPage = view.kind === "page" && !searching;      // typing in the search box takes you back to results
 
   // the list currently on screen — the card’s ← → walk through exactly this
   const list = useMemo(() => {
@@ -122,8 +129,7 @@ export default function App() {
   const at = dev ? list.findIndex((d) => d.login === dev.login) : -1;
   const nav = (dir: -1 | 1) => { const n = list[at + dir]; if (n) go(devHash(n.login)); };
 
-  // the about/method/dataset paragraphs render twice: inline at the bottom of the
-  // main page, and as standalone pages via #about / #method / #dataset
+  // about / method / dataset (+ “get listed”) are standalone pages: #about, #method, #dataset
   const aboutSection = (id: "about" | "method" | "listed" | "dataset") => (
     <section id={id}>
       {id === "about" && (
@@ -222,7 +228,7 @@ export default function App() {
       <section className="region" id="region" aria-live="polite">
         {error && <div className="meta">dataset failed to load: {error}</div>}
         {!ds && !error && <div className="meta">loading the atlas…</div>}
-        {ds && ranking && view.kind === "page" && (
+        {ds && ranking && showPage && view.kind === "page" && (
           <div className="about">
             <div className="topline" style={{ marginTop: 0, marginBottom: 14 }}>
               <div className="kicker">devatlas · {view.name}</div>
@@ -232,7 +238,7 @@ export default function App() {
             {view.name === "about" && aboutSection("listed")}
           </div>
         )}
-        {ds && ranking && view.kind !== "page" && (
+        {ds && ranking && !showPage && (
           searching ? (
             <>
               <div className="topline"><div className="kicker">region index · ghana</div><button type="button" className="toglobe" onClick={toGlobe}><ArrowUp size={13} aria-hidden />globe</button></div>

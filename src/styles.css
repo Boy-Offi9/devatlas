@@ -117,7 +117,7 @@ header nav a.on { color: var(--hot); }
 }
 .hero .sub { text-wrap: balance; font-family: var(--mono); font-size: 12.5px; color: var(--ink-3); margin-top: 14px; }
 .globe-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 18px; }
-#globe { display: block; width: min(460px, 94vw); height: auto; aspect-ratio: 1; cursor: grab; touch-action: none; }
+#globe { display: block; width: min(460px, 94vw); height: auto; aspect-ratio: 1; cursor: grab; touch-action: pan-y; }   /* pan-y: a finger on the globe must still scroll the page */
 #globe.dragging { cursor: grabbing; }
 #globe.pointer { cursor: pointer; }
 .globe-ctl {
@@ -145,6 +145,8 @@ header nav a.on { color: var(--hot); }
 .topline { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .toglobe { font-family: var(--mono); font-size: 11.5px; color: var(--ink-3); background: none; border: 0; cursor: pointer; padding: 6px 0 6px 10px; }
 .toglobe:hover { color: var(--ink); }
+/* about / method / dataset pages are short: give them a full screen so the page can scroll their top into place */
+.region:has(> .about) { min-height: calc(100vh - var(--header-h)); min-height: calc(100dvh - var(--header-h)); }
 .region .kicker {
   font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
   color: var(--hot); display: inline-block; padding: 4px 10px; border: 1px solid var(--hot); border-radius: var(--pill);

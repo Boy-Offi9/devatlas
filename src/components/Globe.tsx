@@ -15,17 +15,19 @@ export function Globe({ regions, active, theme, onSelect }: Props) {
   const [focused, setFocused] = useState(false);
   const select = useRef(onSelect);
   select.current = onSelect;
+  const pending = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   useEffect(() => {
     const e = createGlobe(canvas.current!, {
       onSelect: (n) => {
         e.peek(n);                       // swing to the region first — the list scrolls in after
-        setTimeout(() => select.current(n), 420);
+        clearTimeout(pending.current);
+        pending.current = setTimeout(() => select.current(n), 420);
       },
       onFocusChange: setFocused,
     });
     engine.current = e;
-    return () => { e.destroy(); engine.current = null; };
+    return () => { clearTimeout(pending.current); e.destroy(); engine.current = null; };
   }, []);
   useEffect(() => engine.current?.setRegions(regions), [regions]);
   useEffect(() => engine.current?.setActive(active), [active]);

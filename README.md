@@ -9,11 +9,10 @@ An open index of where developers build — **Ghana first**. Developers are
 ranked by region from public GitHub data. No backend, no sign-in, no tracking.
 Spin the globe, click Ghana to zoom in, pick a region, tap anyone for their stat card.
 
-The app is deliberately built around an "economy" concept rather than hard-coding
-one country: the national-context tab already reads any Innovation Graph economy
-(`ECONOMY=KE npm run context`), and widening the index to another country means
-adding its cities and region centres — the roadmap lives in
-[`docs/research.md`](docs/research.md).
+Only the national-context tab is country-agnostic today (it reads any Innovation Graph
+economy: `ECONOMY=KE npm run context`). The index itself — the indexer's city list, the globe's
+outline and region centres, the region names — is Ghana-specific, so widening it to another
+country means adding all of those; the roadmap lives in [`docs/research.md`](docs/research.md).
 
 ```
 src/                React 19 + TypeScript app (Vite)

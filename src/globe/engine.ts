@@ -321,8 +321,10 @@ export function createGlobe(canvas: HTMLCanvasElement, opts: GlobeOptions = {}):
       if (Math.hypot(x - down.x, y - down.y) > 4) down.moved = true;
       if (!st.focused) {
         st.rot = down.rot + (x - down.x) * 0.01;
-        st.tilt = Math.max(TILT_MIN, Math.min(TILT_MAX, down.tilt + (y - down.y) * 0.008));
-        st.tTilt = st.tilt;                     // keep the easing target under the finger
+        if (e.pointerType !== "touch") {         // vertical drags on touch belong to page scrolling (touch-action: pan-y)
+          st.tilt = Math.max(TILT_MIN, Math.min(TILT_MAX, down.tilt + (y - down.y) * 0.008));
+          st.tTilt = st.tilt;                   // keep the easing target under the pointer
+        }
       }
       return;
     }
