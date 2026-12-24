@@ -7,16 +7,18 @@
 
 **Live: [devatlas-xi.vercel.app](https://devatlas-xi.vercel.app)**
 
-An open index of where developers build — **Ghana first**. Developers are
-ranked by region from public GitHub data. No backend, no sign-in, no tracking.
+An open index of where developers build. **Homed in Ghana, built to grow:** the
+data model, the bot, the site and the dataset format are country-agnostic —
+only the per-country layer (city list, region map, globe outline) is local, and
+Ghana is the first one filled in. No backend, no sign-in, no tracking.
 Spin the globe, click Ghana to zoom in, pick a region, tap anyone for their stat card.
 
 ![devatlas — the globe, search and region index](docs/screenshot.png)
 
-Only the national-context tab is country-agnostic today (it reads any Innovation Graph
-economy: `ECONOMY=KE npm run context`). The index itself — the indexer’s city list, the globe’s
-outline and region centres, the region names — is Ghana-specific, so widening it to another
-country means adding all of those; the roadmap lives in [`docs/research.md`](docs/research.md).
+What's shared vs local today: the Innovation Graph tab is already country-agnostic
+(it reads any economy: `ECONOMY=KE npm run context`). Widening the index itself to
+another country means adding its city list, globe outline and region centres —
+the roadmap for that lives in [`docs/research.md`](docs/research.md).
 
 ```
 src/                React 19 + TypeScript app (Vite)
