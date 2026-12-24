@@ -18,13 +18,13 @@ it("opening a page (#about) scrolls its content into view — it renders below t
   await waitFor(() => expect(seen).toContain("region"));
 });
 
-it("typing in the search box on a page shows results instead of silently doing nothing", async () => {
+it("pages are content-first: no hero/search on about/method/dataset, the way back is 'back to the atlas'", async () => {
   location.hash = "#method";
   render(<App />);
   await waitFor(() => expect(document.querySelector("#region .about")).toBeTruthy());
-  fireEvent.change(screen.getByLabelText("filter developers"), { target: { value: "accra" } });
-  await waitFor(() => expect(document.querySelector("#region .about")).toBeNull());
-  expect(document.querySelectorAll(".row")).toHaveLength(3);                 // ama, kojo, esi — “accra” also matches their region, Greater Accra
+  expect(screen.queryByLabelText("filter developers")).toBeNull();   // search lives on the atlas view only
+  expect(document.querySelector(".hero")).toBeNull();                // no dead globe space above the page
+  expect(screen.getByText("back to the atlas")).toBeTruthy();
 });
 
 it("the nav’s page links open real pages with a way back, and mark the current one", async () => {

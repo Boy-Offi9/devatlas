@@ -198,6 +198,7 @@ export default function App() {
         {pageLink("dataset", "dataset", Database)}
       </nav>
 
+      {view.kind !== "page" && (
       <section className="hero">
         <div className="stage">
           <div className="intro">
@@ -224,6 +225,7 @@ export default function App() {
           </div>
         </div>
       </section>
+      )}
 
       <section className="region" id="region" aria-live="polite">
         {error && <div className="meta">dataset failed to load: {error}</div>}
