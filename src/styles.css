@@ -245,10 +245,15 @@ header nav a.on { color: var(--hot); }
 }
 .footer-base span { white-space: nowrap; }
 @media (max-width: 719px) {
-  .footer { padding-top: 40px; }
-  .footer-grid { grid-template-columns: 1fr 1fr; gap: 30px 20px; }
-  .footer-brand { grid-column: 1 / -1; }
-  .footer-base { margin-top: 36px; }
+  .footer { padding: 32px 20px 0; }
+  .footer-grid { grid-template-columns: 1fr; gap: 0; }
+  .footer-brand { margin-bottom: 22px; }
+  .footer-brand p { margin-top: 8px; font-size: 13px; max-width: none; }
+  .footer-col { flex-direction: row; flex-wrap: wrap; align-items: baseline; column-gap: 16px; row-gap: 8px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .footer-col:first-of-type { border-top: none; padding-top: 0; }
+  .footer-col h3 { margin: 0; min-width: 74px; }
+  .footer-col a { font-size: 12.5px; }
+  .footer-base { margin-top: 26px; padding: 12px 0 16px; font-size: 10.5px; }
 }
 
 @media (pointer: coarse) {
