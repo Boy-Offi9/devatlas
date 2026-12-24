@@ -303,7 +303,7 @@ export default function App() {
             <a href="https://github.com/Boy-Offi9/devatlas/issues" target="_blank" rel="noreferrer">report an issue</a>
           </nav>
         </div>
-        <div className="footer-base">© 2026 boy offi9 · nothing here is a black box</div>
+        <div className="footer-base"><span>© 2026 boy offi9</span><span>nothing here is a black box</span></div>
       </footer>
 
       {adding && ranking && (
