@@ -5,9 +5,13 @@
 ![data](https://img.shields.io/badge/backend-none-8b95a5.svg)
 ![tracking](https://img.shields.io/badge/tracking-none-8b95a5.svg)
 
+**Live: [devatlas-xi.vercel.app](https://devatlas-xi.vercel.app)**
+
 An open index of where developers build — **Ghana first**. Developers are
 ranked by region from public GitHub data. No backend, no sign-in, no tracking.
 Spin the globe, click Ghana to zoom in, pick a region, tap anyone for their stat card.
+
+![devatlas — the globe, search and region index](docs/screenshot.png)
 
 Only the national-context tab is country-agnostic today (it reads any Innovation Graph
 economy: `ECONOMY=KE npm run context`). The index itself — the indexer’s city list, the globe’s
@@ -65,11 +69,18 @@ People are found from the location on their public GitHub profile. For everyone 
 
 - **Add me** — the *Add yourself* button (or `#add-me`) takes a username, city and region, checks the account
   exists on GitHub, and opens a prefilled **Add me** issue. A workflow (`.github/workflows/submissions.yml`)
-  verifies the issue was opened **by the same account** (that’s the proof it’s really them), writes the entry to
-  `data/manual.json`, comments, and closes the issue. The indexer merges `manual.json` first — the developer’s
-  own city/region wins and they needn’t pass the “looks Ghanaian” profile check. Entries show a
-  “location added by the developer” marker.
+  verifies the issue was opened **by the same account** (that's the proof it's really them), enriches the entry
+  (bio, languages, stars, joined year, company/website) from their public profile, writes it to `data/manual.json`,
+  comments, and closes the issue. The indexer merges `manual.json` first — the developer's own city/region wins
+  and they needn't pass the "looks Ghanaian" profile check. Entries show a "location added by the developer" marker.
+- **Update me** — change your city, region or what-to-show toggles without re-listing; blank fields keep the
+  current value, and untouched toggles carry over.
+- **What may we show?** — every submission form has opt-out toggles for bio, languages, stars, joined year and
+  company/website. Followers and repos always appear — they're what the ranking is built on. Preferences are
+  stored and re-applied at build time, even after the weekly sweep re-fetches everything.
 - **Nominating someone else** is held for review; a maintainer adds the `approved` label to proceed.
+- **Duplicate guard** — a request for an account that already has an open add-me/update-me issue is rejected
+  with a `duplicate` label pointing at the other issue, so two workflows never race on the same login.
 - **Remove me** — an issue from the account itself deletes any manual entry and adds the login to
   `data/exclude.json`, which the weekly search honours, so they aren’t listed again even if their profile says Ghana.
 
@@ -80,8 +91,9 @@ Maintainer setup (once):
 2. If your repo isn’t `Boy-Offi9/devatlas`, set `VITE_SUBMIT_REPO=owner/repo` in your build environment
    (Vercel → Environment Variables) so the form links to the right place.
 3. Run **Actions → ensure labels → Run workflow** once. GitHub only applies a label from an issue form if it already
-   exists, and the submissions workflow only starts for issues labelled `add-me` / `remove-me` — so without this, the first
-   “Add me” issue would be silently ignored. (It also creates `added`, `removed`, `needs-review`, `rejected`, `approved`.)
+   exists, and the submissions workflow only starts for issues labelled `add-me` / `update-me` / `remove-me` — so
+   without this, the first submission issue would be silently ignored. (It also creates `added`, `removed`,
+   `needs-review`, `rejected`, `duplicate`, `approved`.)
 
 Safety: issue text is untrusted. It reaches `scripts/process-submission.mjs` only via environment variables,
 is validated in `scripts/lib/submission.mjs`, and only validated values are written. The login/city rules are
@@ -117,12 +129,14 @@ from older indexer versions simply show fewer tiles.
 
 ```sh
 export GITHUB_TOKEN=ghp_...        # a token with no scopes is enough
-cd indexer
-go run . -top 5 -out ../data/gh.json            # every city in ghanaCities
-go run . -top 5 -out ../data/gh.json Tamale Wa  # or just some
-go run . -enrich=false ...                      # skip stars/languages (1 fewer call per dev)
-go test .
+# from the repo root — pass the manual/exclude paths explicitly (the defaults assume indexer/ as cwd)
+go run ./indexer -top 12 -out data/gh.json -manual data/manual.json -exclude data/exclude.json
+go run ./indexer -top 12 ... Tamale Wa            # or just some cities
+go run ./indexer -top 12 ... -enrich=false        # skip stars/languages (1 fewer call per dev)
+go test ./indexer
 ```
+
+`-top 12` matches the shipped dataset's per-city depth (the default 5 produces a much smaller index).
 
 Without a token GitHub allows ~60 calls/hour, so the indexer stops and **leaves the
 existing file untouched** rather than write a partial one (it also refuses to write
