@@ -1,1 +1,24 @@
-[]
+[
+  {
+    "login": "Boy-Offi9",
+    "city": "Tamale",
+    "region": "Northern",
+    "added": "2026-12-24",
+    "by": "self",
+    "issue": 3,
+    "show": {
+      "bio": true,
+      "langs": false,
+      "stars": false,
+      "joined": false,
+      "links": true
+    },
+    "name": "Boy Offi9",
+    "followers": 634,
+    "repos": 31,
+    "id": 193658509,
+    "bio": "Focus • Build • Level Up",
+    "company": "@boy-offi9-inc",
+    "blog": "https://www.boy-offi9-inc.my.id/"
+  }
+]
