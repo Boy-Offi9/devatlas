@@ -15,5 +15,5 @@ export function initialTheme(): Theme {
 }
 
 export function saveTheme(t: Theme) {
-  try { localStorage.setItem(KEY, t); } catch { /* ignore */ }
+  try { localStorage.setItem(KEY, t); } catch {}
 }

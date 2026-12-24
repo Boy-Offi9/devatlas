@@ -450,7 +450,7 @@ func main() {
 		// the exact "City, Ghana" phrase.
 		term := city
 		if len([]rune(city)) <= 2 {
-			term = city + ", Ghana" // short names ("Wa", "Ho") substring-match the whole planet
+			term = city + ", Ghana" // see the short-names note above
 		}
 		// over-fetch: some hits are other countries and get filtered out below
 		pool := *top * 3
