@@ -155,9 +155,15 @@ header nav a.on { color: var(--hot); }
 .region .kicker {
   font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
   color: var(--hot); display: inline-block; padding: 4px 10px; border: 1px solid var(--hot); border-radius: var(--pill);
+  white-space: nowrap;   /* "devatlas · method" must stay on one line, even on narrow phones */
 }
+@media (max-width: 399px) {
+  .region .kicker { font-size: 9.5px; letter-spacing: .1em; padding: 4px 8px; }
+}
+.region .about .topline { align-items: center; margin: 26px 0 18px; }
 .region h2 { font-size: clamp(28px, 5vw, 40px); font-weight: 400; letter-spacing: -.015em; margin-top: 10px; }
 .regions { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 8px; }
+.about h3 { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--hot); font-weight: 400; margin-bottom: 12px; }
 .regions button {
   font-family: var(--mono); font-size: 12px; padding: 6px 12px; background: transparent;
   border: 1px solid var(--line); color: var(--ink-2); cursor: pointer; border-radius: var(--pill);
@@ -206,7 +212,6 @@ header nav a.on { color: var(--hot); }
 /* ---- about / method / dataset ---- */
 .about { max-width: 720px; margin: 0 auto; padding: 0 24px 110px; }
 .about section { padding-top: 56px; scroll-margin-top: 70px; }
-.about h3 { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--hot); font-weight: 400; margin-bottom: 12px; }
 .about p { font-size: 16px; line-height: 1.65; color: var(--ink-2); max-width: 62ch; }
 .about p + p { margin-top: 12px; }
 .about a { color: var(--ink); text-underline-offset: 3px; }
@@ -215,6 +220,7 @@ footer {
   font-family: var(--mono); font-size: 11px; color: var(--ink-3);
   text-align: center; padding: 36px 20px 44px; border-top: 2px solid var(--ink); letter-spacing: .04em;
 }
+footer::after { content: ""; display: block; width: 24px; height: 1px; background: var(--line); margin: 14px auto 0; }
 
 @media (pointer: coarse) {
   .themes { gap: 9px; }

@@ -230,7 +230,7 @@ export default function App() {
         {!ds && !error && <div className="meta">loading the atlas…</div>}
         {ds && ranking && showPage && view.kind === "page" && (
           <div className="about">
-            <div className="topline" style={{ marginTop: 0, marginBottom: 14 }}>
+            <div className="topline">
               <div className="kicker">devatlas · {view.name}</div>
               <a className="toglobe" href="#all">back to the atlas</a>
             </div>
