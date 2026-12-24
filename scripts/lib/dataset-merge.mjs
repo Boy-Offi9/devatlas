@@ -34,9 +34,14 @@ export function applyManualToDataset(gh, manual) {
 
     // not swept yet: a stand-in from what the submission workflow fetched; the next sweep replaces it
     target.devs.push({
-      login: e.login, name: String(e.name ?? e.login).slice(0, 100), bio: "", city: e.city, region: e.region,
+      login: e.login, name: String(e.name ?? e.login).slice(0, 100), bio: String(e.bio ?? ""), city: e.city, region: e.region,
       followers: Number(e.followers) || 0, repos: Number(e.repos) || 0,
       ...(Number.isInteger(e.id) ? { id: e.id } : {}),
+      ...(Array.isArray(e.langs) && e.langs.length ? { langs: e.langs.slice(0, 5).map(String) } : {}),
+      ...(Number.isInteger(e.stars) ? { stars: e.stars } : {}),
+      ...(e.joined ? { joined: String(e.joined).slice(0, 10) } : {}),
+      ...(e.company ? { company: String(e.company).slice(0, 100) } : {}),
+      ...(e.blog ? { blog: String(e.blog).slice(0, 200) } : {}),
       url: `https://github.com/${e.login}`, manual: true,
     });
     target.count = target.devs.length; changed++;

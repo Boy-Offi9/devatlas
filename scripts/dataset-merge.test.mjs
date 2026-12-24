@@ -41,6 +41,23 @@ describe("applyManualToDataset", () => {
     expect(find(gh, "newbie")).toEqual(["Northern", { login: "newbie", name: "New Bie", bio: "", city: "Wa", region: "Northern", followers: 3, repos: 2, id: 99, url: "https://github.com/newbie", manual: true }]);
   });
 
+  it("ships the enriched fields the bot collected (bio, langs, stars, joined, company, blog)", () => {
+    const gh = dataset();
+    applyManualToDataset(gh, [{ login: "rich", city: "Tamale", region: "Northern", name: "Rich", followers: 40, repos: 12, id: 7,
+      bio: "Focus • Build • Level Up", langs: ["TypeScript", "Go"], stars: 128, joined: "2025-01-04",
+      company: "@acme", blog: "https://rich.example", manual: true }]);
+    const d = find(gh, "rich")[1];
+    expect(d.bio).toBe("Focus • Build • Level Up");
+    expect(d.langs).toEqual(["TypeScript", "Go"]);
+    expect(d.stars).toBe(128);
+    expect(d.joined).toBe("2025-01-04");
+    expect(d.company).toBe("@acme");
+    expect(d.blog).toBe("https://rich.example");
+    // and the same entry twice stays idempotent
+    const again = JSON.parse(JSON.stringify(gh));
+    expect(applyManualToDataset(again, [{ login: "rich", city: "Tamale", region: "Northern" }])).toBe(0);
+  });
+
   it("tolerates missing numbers and a non-integer id", () => {
     const gh = dataset();
     applyManualToDataset(gh, [{ login: "bare", city: "Ho", region: "Northern", id: "12; DROP" }]);

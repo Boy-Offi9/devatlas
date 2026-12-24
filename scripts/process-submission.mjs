@@ -23,6 +23,23 @@ async function ghUser(login) {
   return res.json();
 }
 
+// one extra call: their repos → stars total + top languages, so the card ships
+// with the same "small info" as everyone else until the next full sweep
+async function ghRepos(login) {
+  try {
+    const res = await fetch(`${env("GITHUB_API", "https://api.github.com")}/users/${encodeURIComponent(login)}/repos?per_page=100&sort=pushed`, {
+      headers: { Accept: "application/vnd.github+json", "User-Agent": "devatlas-submissions", ...(env("GITHUB_TOKEN") ? { Authorization: `Bearer ${env("GITHUB_TOKEN")}` } : {}) },
+    });
+    if (!res.ok) return null;
+    const repos = await res.json();
+    if (!Array.isArray(repos)) return null;
+    const stars = repos.reduce((s, r) => s + (r.stargazers_count ?? 0), 0);
+    const langs = new Map();
+    for (const r of repos) if (r.language) langs.set(r.language, (langs.get(r.language) ?? 0) + 1);
+    return { stars, langs: [...langs.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5).map(([l]) => l) };
+  } catch { return null; }   // enrichment is best-effort: never block a submission on it
+}
+
 const MANUAL = "data/manual.json", EXCLUDE = "data/exclude.json";
 let manual = readJSON(MANUAL, []), exclude = readJSON(EXCLUDE, []);
 let status, label, close = false, changed = false, login = "", text = "";
@@ -46,8 +63,20 @@ if (removing) {
   status = r.status; login = r.entry?.login ?? candidate ?? "";
   if (r.entry) {
     // keep the shipped copy useful until the next full sweep: store what the
-    // validation call already fetched so sync-data.mjs can ship real numbers
-    if (user) { r.entry.name = user.name ?? r.entry.login; r.entry.followers = user.followers ?? 0; r.entry.repos = user.public_repos ?? 0; r.entry.id = user.id; }
+    // validation call already fetched so sync-data.mjs can ship real numbers —
+    // bio/company/blog/joined plus stars + top languages so the card isn't thin
+    if (user) {
+      r.entry.name = user.name ?? r.entry.login;
+      r.entry.followers = user.followers ?? 0; r.entry.repos = user.public_repos ?? 0; r.entry.id = user.id;
+      if (user.bio) r.entry.bio = String(user.bio).slice(0, 300);
+      if (user.company) r.entry.company = String(user.company).slice(0, 100);
+      if (user.blog) r.entry.blog = String(user.blog).slice(0, 200);
+      if (user.created_at) r.entry.joined = String(user.created_at).slice(0, 10);
+    }
+    if (login) {
+      const repos = await ghRepos(login);
+      if (repos) { r.entry.stars = repos.stars; if (repos.langs.length) r.entry.langs = repos.langs; }
+    }
     manual = mergeManual(manual, r.entry);
     writeJSON(MANUAL, manual);
     changed = true; close = true; label = "added";
