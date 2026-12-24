@@ -1,13 +1,9 @@
-// Applies data/manual.json (people who asked to be listed) to a copy of the dataset at build
-// time, so a submission that lands mid-week ships on the next deploy instead of waiting for the
-// weekly re-index. The indexer still does the authoritative merge; this only bridges the gap.
-//
-// Returns how many entries changed the dataset. Mutates `gh`.
+// Applies data/manual.json to the shipped dataset at build time (bridge until the indexer's
+// authoritative weekly merge). Returns how many entries changed. Mutates `gh`.
 const same = (a, b) => a.toLowerCase() === b.toLowerCase();
 const LOGIN_RE = /^[A-Za-z0-9](?:-?[A-Za-z0-9])*$/;
 
-// remove fields the developer opted out of ("show" prefs from their add-me issue).
-// followers/repos are never removed — they are what the index ranks by. Returns 1 if anything changed.
+// remove opted-out fields per the developer's "show" prefs; followers/repos never drop (the ranking needs them). Returns 1 if anything changed.
 function stripHidden(dev, show) {
   if (!show || typeof show !== "object") return 0;
   let changed = 0;

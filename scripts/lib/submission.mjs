@@ -1,13 +1,10 @@
-// Pure logic for "add me / remove me" issues. No I/O except reading data/regions.json,
-// so every rule is unit-tested (scripts/submission.test.mjs). The issue text is UNTRUSTED:
-// it is parsed and validated here, and only validated values ever reach data files.
+// Pure logic for add-me/remove-me issues, no I/O except data/regions.json (all rules unit-tested in scripts/submission.test.mjs).
+// Issue text is UNTRUSTED: validated here, only validated values reach data files.
 import { readFileSync } from "node:fs";
 
 export const REGIONS = JSON.parse(readFileSync(new URL("../../data/regions.json", import.meta.url), "utf8"));
 
-// GitHub can’t prefill a dropdown from a link, so the region arrives as free text. Be forgiving about
-// case, hyphens, spacing and a trailing "Region" ("bono-east", "NORTHERN REGION", "NorthEast") but
-// never guess: it must still equal exactly one of the 16 names once normalised.
+// Region arrives as free text (GitHub can't prefill dropdowns): forgiving on case/hyphens/trailing "Region", but must normalise to exactly one of the 16 names.
 const regionKey = (s) => String(s ?? "").toLowerCase().replace(/\bregion\b/g, " ").replace(/[^a-z]+/g, "");
 export const matchRegion = (raw) => { const k = regionKey(raw); return k ? REGIONS.find((r) => regionKey(r) === k) : undefined; };
 
@@ -48,10 +45,8 @@ const checked = (v) => /\[[xX]\]/.test(v ?? "");
 const same = (a, b) => a.toLowerCase() === b.toLowerCase();
 const day = (now) => now.toISOString().slice(0, 10);
 
-// "What may we show" toggles: followers/repos always ship (they're the ranking itself —
-// the consent checkbox is required and covers them); everything else is opt-out per box.
-// GitHub omits unticked boxes, so: section missing → all shown (back-compat);
-// section present → only the ticked lines are shown.
+// followers/repos always ship (they are the ranking). GitHub omits unticked boxes:
+// section missing → all shown (back-compat); section present → only ticked lines.
 export function showPrefs(body) {
   const all = { bio: true, langs: true, stars: true, joined: true, links: true };
   const parts = String(body ?? "").replace(/\r\n/g, "\n").split(/^### +/m);

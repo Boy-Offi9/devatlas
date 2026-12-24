@@ -23,8 +23,7 @@ async function ghUser(login) {
   return res.json();
 }
 
-// one extra call: their repos → stars total + top languages, so the card ships
-// with the same "small info" as everyone else until the next full sweep
+// one extra call: repos → stars + top languages, so the stand-in card isn't thin until the next sweep
 async function ghRepos(login) {
   try {
     const res = await fetch(`${env("GITHUB_API", "https://api.github.com")}/users/${encodeURIComponent(login)}/repos?per_page=100&sort=pushed`, {
@@ -86,9 +85,7 @@ if (removing) {
   const r = evaluateAdd({ body, author, ghUser: user, approved, existing: manual, issue, allowUpdate: isUpdate, openLogins });
   status = r.status; login = r.entry?.login ?? candidate ?? "";
   if (r.entry) {
-    // keep the shipped copy useful until the next full sweep: store what the
-    // validation call already fetched so sync-data.mjs can ship real numbers —
-    // bio/company/blog/joined plus stars + top languages so the card isn't thin
+    // stand-in data until the next sweep: store what the validation call already fetched (bio/company/blog/joined/stars/langs)
     if (user) {
       r.entry.name = user.name ?? r.entry.login;
       r.entry.followers = user.followers ?? 0; r.entry.repos = user.public_repos ?? 0; r.entry.id = user.id;

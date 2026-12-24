@@ -1,10 +1,6 @@
-/* devatlas globe engine — dotted-land orthographic globe on a 2D canvas.
- *
- * World view: slow spin, drag to rotate, Ghana pulses. Zoom in (click Ghana or
- * call focus()) and the dots get dense, Ghana’s outline appears, and every region
- * becomes a clickable marker sized by developer count.
- *
- * Land: Natural Earth 110m rings. The Ghana outline and region centres are
+/* devatlas globe engine — dotted-land orthographic globe on a 2D canvas. World view: slow spin,
+ * drag to rotate, Ghana pulses. focus()/click: dense dots, Ghana outline, region markers sized
+ * by dev count. Land: Natural Earth 110m rings; the Ghana outline and region centres are
  * hand-placed approximations — fine for a graphic, not for surveying.
  */
 import { LAND_RINGS } from "./land";

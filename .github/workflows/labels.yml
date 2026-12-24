@@ -1,9 +1,5 @@
-# Creates (or refreshes) the labels the submission workflow depends on.
-#
-# GitHub only applies a label from an issue form if it ALREADY EXISTS in the repo, and the
-# submissions workflow only starts for issues carrying `add-me` / `remove-me` — so without these
-# labels the very first "Add me" issue would be ignored. Runs on pushes that touch the templates
-# or workflows, and on demand (Actions → ensure labels → Run workflow).
+# Creates the labels the submission workflow depends on — GitHub ignores form-set labels that don't already exist.
+# Runs on template/workflow pushes and on demand (Actions → ensure labels → Run workflow).
 name: ensure labels
 
 on:

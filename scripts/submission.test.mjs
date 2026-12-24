@@ -92,8 +92,7 @@ describe("merge and removal", () => {
 describe("the issue form can’t drift from the region list", () => {
   it("add-me.yml takes the region as prefillable text, and the workflow still validates against data/regions.json", () => {
     const yml = readFileSync(new URL("../.github/ISSUE_TEMPLATE/add-me.yml", import.meta.url), "utf8");
-    // region must be an input (not a dropdown): GitHub only prefills text fields
-    // from the in-app form's query params, and the region is auto-picked from the city
+    // region must be an input (not a dropdown): GitHub prefills text fields only, from the in-app form's query params
     const block = yml.match(/- type: input\n\s+id: region[\s\S]*?(?=- type:)/);
     expect(block).toBeTruthy();
     expect(block[0]).toContain("16 regions");

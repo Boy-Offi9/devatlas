@@ -1,11 +1,6 @@
-// Copies the indexer's output into public/ so Vite serves/ships it as /data/gh.json,
-// and merges the community list (data/manual.json) into the shipped copy.
-//
-// The indexer only merges manual.json when it runs (weekly cron), but a submission can
-// land mid-week — without this merge a new "Add me" entry wouldn't show on the site
-// until the next full re-index. Merging at build time means every deploy ships it.
-// The indexer still owns the real merge at re-index time; entries that later pass the
-// full sweep replace these build-time stand-ins.
+// Copies indexer output to public/ and merges data/manual.json into the shipped copy at build time.
+// The indexer's weekly sweep is the authoritative merge; these build-time stand-ins ship new
+// submissions on the next deploy instead of waiting for it, and the next sweep replaces them.
 import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { applyManualToDataset } from "./lib/dataset-merge.mjs";
 

@@ -1,9 +1,5 @@
-// devatlas indexer — walks GitHub users by location and writes a ranked dataset.
-//
-// Queries the public GitHub search API (no dependencies). Each city maps to a
-// Ghana admin region; every city becomes a slice of devs ranked by followers,
-// with the top N per city detail-fetched. Devs are deduped across cities and
-// grouped into regions in the output.
+// devatlas indexer — walks GitHub users by location (public search API, no deps) and writes a
+// ranked dataset: top N per city detail-fetched, deduped across cities, grouped into regions.
 //
 // Usage: GITHUB_TOKEN=ghp_... go run ./indexer -top 5 -out ../data/gh.json [City ...]
 // With no cities it sweeps every city in ghanaCities.
@@ -112,11 +108,8 @@ var ghanaPlaces = func() map[string]bool {
 	return m
 }()
 
-// looksGhanaian reports whether a free-text GitHub location plausibly means
-// Ghana. GitHub's location search is substring-based, so "Bole" returns Addis
-// Ababa and "Mim" returns anyone whose location contains those letters.
-// Accept an explicit "Ghana", or a location made up only of known Ghana places
-// ("Accra", "Osu, Accra"); anything pointing elsewhere is rejected.
+// looksGhanaian: GitHub's location search is substring-based ("Bole" → Addis Ababa), so accept only
+// explicit "Ghana" or a location built entirely of known Ghana places.
 func looksGhanaian(loc string) bool {
 	l := strings.ToLower(strings.TrimSpace(loc))
 	if l == "" {
@@ -137,10 +130,7 @@ func looksGhanaian(loc string) bool {
 		if ghanaPlaces[p] {
 			continue
 		}
-		// "Kumasi-Agogo", "Amasaman, P.O.Box 221", "Accra - Osu": a compound or
-		// decorated form still names a Ghana place if a known place of ≥4
-		// letters appears inside the part. Short places stay substring-free
-		// (they matched the wrong country last time this was tried).
+		// "Kumasi-Agogo" etc.: a known place of ≥4 letters inside a part counts; short places stay substring-free (they matched the wrong country before).
 		found := false
 		for place := range ghanaPlaces {
 			if len([]rune(place)) >= 4 && strings.Contains(p, place) {
@@ -418,8 +408,7 @@ func main() {
 	}
 	regions := map[string][]Dev{}
 
-	// Manual entries first: the developer told us where they are, which beats guessing from
-	// their profile, and they needn't pass the "looks Ghanaian" check (their profile may say nothing).
+	// Manual entries first: the developer's stated location wins, and skips looksGhanaian (profile may say nothing).
 	for _, m := range manual {
 		key := strings.ToLower(m.Login)
 		if exclude[key] {
@@ -444,10 +433,7 @@ func main() {
 			fmt.Fprintf(os.Stderr, "[%s] not a known Ghana city — add it to ghanaCities\n", city)
 			continue
 		}
-		// single location qualifier — repeated qualifiers get OR'd by GitHub
-		// and return the whole country; "City" substring-matches "City, Ghana" too.
-		// Short names ("Wa", "Ho") substring-match the whole planet — those need
-		// the exact "City, Ghana" phrase.
+		// single qualifier only (repeats get OR'd into a country-wide result); short names ("Wa", "Ho") substring-match the whole planet → exact "City, Ghana".
 		term := city
 		if len([]rune(city)) <= 2 {
 			term = city + ", Ghana" // see the short-names note above

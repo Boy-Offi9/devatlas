@@ -24,8 +24,7 @@ interface Props {
   podium?: boolean;
 }
 
-/** GitHub photo when it can load; otherwise (or while loading) a coloured initials
- *  badge. The artifact build never requests remote images, so it always shows initials. */
+/** Photo when it loads; else a coloured initials badge (artifact build never requests remote images). */
 export function Avatar({ dev, size, large = false, podium = false }: Props) {
   const [state, setState] = useState<"loading" | "ok" | "broken">(NO_REMOTE ? "broken" : "loading");
   const [attempt, setAttempt] = useState(0);            // index into avatarSources()

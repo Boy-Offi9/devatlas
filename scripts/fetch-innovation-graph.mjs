@@ -1,12 +1,7 @@
-// Pulls Ghana's rows out of GitHub's open Innovation Graph (github/innovationgraph) and writes
-// data/context.json — country-wide numbers the UI shows next to devatlas's own sample.
-//
-//   node scripts/fetch-innovation-graph.mjs            # economy GH
+// Pulls Ghana rows from GitHub's Innovation Graph into data/context.json (no token needed).
+//   node scripts/fetch-innovation-graph.mjs        # economy GH
 //   ECONOMY=KE node scripts/fetch-innovation-graph.mjs
-//
-// No token needed. The Innovation Graph locates people by IP address and only reports
-// economies with 100+ developers; devatlas uses the location people write on their profile —
-// the two are complementary views, so the UI labels them separately.
+// IP-derived and 100+-dev economies only — complementary to profile locations, hence the separate UI labels.
 import { writeFileSync, mkdirSync } from "node:fs";
 
 const ECONOMY = process.env.ECONOMY ?? "GH";

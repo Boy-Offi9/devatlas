@@ -1,10 +1,5 @@
-# Re-index GitHub every Monday and commit the new dataset. Vercel redeploys on
-# the commit, so the live site stays current with no manual work.
-#
-# Setup (once): repo → Settings → Secrets → Actions → add INDEXER_TOKEN, a
-# GitHub personal access token (no scopes needed). Without it the job falls
-# back to the built-in token, which has a much smaller hourly quota and may not
-# finish a full sweep — in that case it aborts and leaves the old data alone.
+# Weekly re-index; the data commit triggers the Vercel redeploy.
+# INDEXER_TOKEN (PAT, no scopes) — the built-in token's quota may not finish a sweep; on failure it aborts, old data kept.
 name: refresh data
 
 on:

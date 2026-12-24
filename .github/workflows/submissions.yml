@@ -1,10 +1,6 @@
-# "Add me" / "Remove me" issues → data/manual.json and data/exclude.json.
-#
-# SECURITY: issue text is attacker-controlled. It reaches the script only through environment
-# variables (never interpolated into a shell command), is parsed and validated in
-# scripts/lib/submission.mjs, and only validated values are written to data files.
-# An account can only be added/removed by an issue opened from that same account unless a
-# maintainer adds the `approved` label (only people with triage access can label).
+# "Add me"/"Remove me" issues → data/manual.json and data/exclude.json.
+# SECURITY: issue text is attacker-controlled — reaches the script via env vars only (never shell-interpolated),
+# validated in scripts/lib/submission.mjs; same-account-only unless `approved` (triage-only label).
 name: process submissions
 
 on:

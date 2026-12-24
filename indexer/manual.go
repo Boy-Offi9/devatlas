@@ -11,9 +11,7 @@ import (
 	"unicode/utf8"
 )
 
-// ManualEntry is a developer who asked to be listed even though their profile's own
-// location doesn't say where in Ghana they are. Entries are written by the
-// submissions workflow (scripts/process-submission.mjs) and merged here.
+// ManualEntry: a developer whose profile location doesn't place them in Ghana; written by scripts/process-submission.mjs, merged here.
 type ManualEntry struct {
 	Login  string `json:"login"`
 	City   string `json:"city"`
@@ -44,9 +42,7 @@ func cleanCity(raw string) string {
 	return s
 }
 
-// loadManual reads and validates the manual list. A missing file is not an error.
-// Invalid or duplicate entries are dropped with a warning — the file is edited by a
-// bot from untrusted issue text, so nothing in it is taken on faith.
+// loadManual: a missing file is not an error; invalid/duplicate entries are dropped with a warning — the file is bot-written from untrusted issue text.
 func loadManual(path string, regions []string) (entries []ManualEntry, warnings []string, err error) {
 	raw, err := os.ReadFile(path)
 	if errors.Is(err, os.ErrNotExist) {

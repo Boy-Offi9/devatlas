@@ -54,8 +54,7 @@ export default function App() {
       if (r.kind === "dev") { setDevLogin(ranking.byLogin.has(r.login) ? r.login : null); return; }
       if (r.kind === "page") {
         setDevLogin(null); setView(r);
-        // the page renders under the hero, so bring it into view (scrolling to the top would show only the hero).
-        // First load (a shared /#dataset link) jumps instantly — a smooth scroll gets cut short while the page settles.
+        // pages render under the hero — scroll to the content; first load of a shared link jumps instantly (smooth scroll gets cut short while the page settles)
         setTimeout(() => document.getElementById("region")?.scrollIntoView({ behavior: initial ? "instant" : "smooth", block: "start" }), 0);
         return;
       }

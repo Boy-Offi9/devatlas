@@ -3,8 +3,7 @@ import type { Context, Dataset } from "../types";
 export const INLINE = import.meta.env.VITE_INLINE_DATA === "1";
 export const NO_REMOTE = import.meta.env.VITE_NO_REMOTE === "1";
 
-/** The real site fetches /data/gh.json (so a data refresh never needs a code change);
- *  the single-file artifact build bakes the dataset into the bundle instead. */
+/** INLINE (artifact build) bakes the dataset into the bundle; otherwise fetch /data/gh.json so refreshes need no code change. */
 export async function loadDataset(): Promise<Dataset> {
   if (INLINE) return (await import("../../data/gh.json")).default as Dataset;
   const url = `${import.meta.env.BASE_URL}data/gh.json`;
