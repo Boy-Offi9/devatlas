@@ -278,7 +278,33 @@ export default function App() {
         )}
       </section>
 
-      <footer>devatlas · data from the public GitHub API{ds ? ` · snapshot ${stampOf(ds)}` : ""}</footer>
+      <footer className="footer">
+        <div className="footer-grid">
+          <div className="footer-brand">
+            <div className="kicker">devatlas</div>
+            <p>an open index of where developers build — Ghana first.</p>
+            <p className="footer-meta">public data from the GitHub API{ds ? <> · snapshot <time>{stampOf(ds)}</time></> : null}</p>
+          </div>
+          <nav className="footer-col" aria-label="atlas">
+            <h3>atlas</h3>
+            <a href="#all">all of ghana</a>
+            <a href="#add-me">add yourself</a>
+            <a href="#dataset">the dataset</a>
+          </nav>
+          <nav className="footer-col" aria-label="about">
+            <h3>project</h3>
+            <a href="#about">about</a>
+            <a href="#method">method</a>
+            <a href="https://github.com/Boy-Offi9/devatlas" target="_blank" rel="noreferrer">github</a>
+          </nav>
+          <nav className="footer-col" aria-label="legal">
+            <h3>legal</h3>
+            <a href="https://github.com/Boy-Offi9/devatlas/blob/main/LICENSE" target="_blank" rel="noreferrer">mit license</a>
+            <a href="https://github.com/Boy-Offi9/devatlas/issues" target="_blank" rel="noreferrer">report an issue</a>
+          </nav>
+        </div>
+        <div className="footer-base">© 2026 boy offi9 · nothing here is a black box</div>
+      </footer>
 
       {adding && ranking && (
         <AddYourself
