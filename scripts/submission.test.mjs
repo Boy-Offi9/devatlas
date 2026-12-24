@@ -6,7 +6,7 @@ import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, existsSync } from 
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { promisify } from "node:util";
-import { REGIONS, matchRegion, applyRemoval, cleanCity, evaluateAdd, evaluateRemove, mergeManual, normalizeLogin, parseIssueForm, validLogin } from "./lib/submission.mjs";
+import { REGIONS, matchRegion, applyRemoval, cleanCity, evaluateAdd, evaluateRemove, mergeManual, normalizeLogin, parseIssueForm, validLogin, showPrefs } from "./lib/submission.mjs";
 
 const run = promisify(execFile);
 const cases = JSON.parse(readFileSync(new URL("./submission-cases.json", import.meta.url), "utf8"));
@@ -173,5 +173,15 @@ describe("region matching is forgiving but never guesses", () => {
     const body = "### GitHub username\n\nama\n\n### City or town\n\nTechiman\n\n### Region\n\nbono-east\n\n### Consent\n\n- [x] ok";
     const r = evaluateAdd({ body, author: "ama", ghUser: { login: "ama", type: "User" } });
     expect(r.status).toBe("added"); expect(r.entry.region).toBe("Bono East");
+  });
+});
+
+describe("showPrefs", () => {
+  it("defaults to everything when the section is missing (old issues)", () => {
+    expect(showPrefs("### GitHub username\n\noctocat")).toEqual({ bio: true, langs: true, stars: true, joined: true, links: true });
+  });
+  it("only the ticked boxes are allowed", () => {
+    const body = "### What may we show?\n\n- [X] My bio\n- [ ] My top languages\n- [x] My stars total\n- [ ] The year I joined GitHub\n- [ ] My company and website\n";
+    expect(showPrefs(body)).toEqual({ bio: true, langs: false, stars: true, joined: false, links: false });
   });
 });

@@ -82,3 +82,27 @@ describe("applyManualToDataset", () => {
     expect(b).toEqual(a);
   });
 });
+
+it("honours show prefs: unticked extras are stripped, followers/repos never are", () => {
+    const gh = dataset();
+    applyManualToDataset(gh, [{ login: "shy", city: "Tamale", region: "Northern", name: "Shy", followers: 9, repos: 3, id: 5,
+      bio: "secretive", langs: ["Rust"], stars: 50, joined: "2020-02-02", company: "@acme", blog: "https://x.example",
+      show: { bio: false, langs: false, stars: true, joined: false, links: false } }]);
+    const d = find(gh, "shy")[1];
+    expect("bio" in d).toBe(false);
+    expect("langs" in d).toBe(false);
+    expect(d.stars).toBe(50);
+    expect("joined" in d).toBe(false);
+    expect("company" in d).toBe(false);
+    expect(d.followers).toBe(9);   // never stripped
+    expect(d.repos).toBe(3);
+  });
+
+  it("strips extras from an already-swept dev whose prefs arrive later", () => {
+    const gh = dataset();
+    applyManualToDataset(gh, [{ login: "kofi", city: "Kumasi", region: "Ashanti", show: { bio: false, langs: true, stars: true, joined: true, links: false } }]);
+    const d = find(gh, "kofi")[1];
+    expect("bio" in d).toBe(false);
+    expect("company" in d).toBe(false);
+    expect(d.followers).toBe(10);  // untouched
+  });

@@ -68,14 +68,18 @@ if (removing) {
     if (user) {
       r.entry.name = user.name ?? r.entry.login;
       r.entry.followers = user.followers ?? 0; r.entry.repos = user.public_repos ?? 0; r.entry.id = user.id;
-      if (user.bio) r.entry.bio = String(user.bio).slice(0, 300);
-      if (user.company) r.entry.company = String(user.company).slice(0, 100);
-      if (user.blog) r.entry.blog = String(user.blog).slice(0, 200);
-      if (user.created_at) r.entry.joined = String(user.created_at).slice(0, 10);
-    }
-    if (login) {
-      const repos = await ghRepos(login);
-      if (repos) { r.entry.stars = repos.stars; if (repos.langs.length) r.entry.langs = repos.langs; }
+      const show = r.entry.show ?? { bio: true, langs: true, stars: true, joined: true, links: true };
+      if (show.bio && user.bio) r.entry.bio = String(user.bio).slice(0, 300);
+      if (show.links && user.company) r.entry.company = String(user.company).slice(0, 100);
+      if (show.links && user.blog) r.entry.blog = String(user.blog).slice(0, 200);
+      if (show.joined && user.created_at) r.entry.joined = String(user.created_at).slice(0, 10);
+      if (show.langs || show.stars) {
+        const repos = await ghRepos(login);
+        if (repos) {
+          if (show.stars) r.entry.stars = repos.stars;
+          if (show.langs && repos.langs.length) r.entry.langs = repos.langs;
+        }
+      }
     }
     manual = mergeManual(manual, r.entry);
     writeJSON(MANUAL, manual);

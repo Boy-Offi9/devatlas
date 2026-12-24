@@ -30,9 +30,20 @@ body:
     validations:
       required: true
   - type: checkboxes
+    id: show
+    attributes:
+      label: What may we show?
+      description: Followers and repos always appear — they are what the ranking is built on. Everything below is your choice; untick what you'd rather keep private.
+      options:
+        - label: My bio
+        - label: My top languages
+        - label: My stars total
+        - label: The year I joined GitHub
+        - label: My company and website
+  - type: checkboxes
     id: consent
     attributes:
       label: Consent
       options:
-        - label: I'm happy for my public GitHub profile (name, followers, repos, languages) to appear in the index.
+        - label: I'm happy for my public GitHub profile (name, followers, repos, plus whatever I ticked above) to appear in the index.
           required: true

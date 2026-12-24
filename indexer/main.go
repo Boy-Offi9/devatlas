@@ -134,7 +134,21 @@ func looksGhanaian(loc string) bool {
 		if len([]rune(p)) <= 2 && p != "gh" {
 			return false
 		}
-		if !ghanaPlaces[p] {
+		if ghanaPlaces[p] {
+			continue
+		}
+		// "Kumasi-Agogo", "Amasaman, P.O.Box 221", "Accra - Osu": a compound or
+		// decorated form still names a Ghana place if a known place of ≥4
+		// letters appears inside the part. Short places stay substring-free
+		// (they matched the wrong country last time this was tried).
+		found := false
+		for place := range ghanaPlaces {
+			if len([]rune(place)) >= 4 && strings.Contains(p, place) {
+				found = true
+				break
+			}
+		}
+		if !found {
 			return false
 		}
 	}

@@ -48,6 +48,26 @@ const checked = (v) => /\[[xX]\]/.test(v ?? "");
 const same = (a, b) => a.toLowerCase() === b.toLowerCase();
 const day = (now) => now.toISOString().slice(0, 10);
 
+// "What may we show" toggles: followers/repos always ship (they're the ranking itself —
+// the consent checkbox is required and covers them); everything else is opt-out per box.
+// GitHub omits unticked boxes, so: section missing → all shown (back-compat);
+// section present → only the ticked lines are shown.
+export function showPrefs(body) {
+  const all = { bio: true, langs: true, stars: true, joined: true, links: true };
+  const parts = String(body ?? "").replace(/\r\n/g, "\n").split(/^### +/m);
+  const section = parts.find((p) => /^(what may we show|what to show)/i.test(p));
+  if (!section) return all;
+  const ticked = (section.match(/^\s*- \[[xX]\] *(.+)$/gm) ?? []).join("\n").toLowerCase();
+  const has = (k) => ticked.includes(k);
+  return {
+    bio: has("bio"),
+    langs: has("language"),
+    stars: has("star"),
+    joined: has("joined") || has("year"),
+    links: has("company") || has("website") || has("link"),
+  };
+}
+
 /**
  * @param ghUser  the object from GET /users/{login}, or null if GitHub says 404
  * @param approved a maintainer put the `approved` label on the issue
@@ -71,6 +91,8 @@ export function evaluateAdd({ body, author, ghUser, approved = false, existing =
     return { status: "review", reasons: [`Submitted for \`${ghUser.login}\` but opened by \`${author}\`. To keep people from being listed against their will, a maintainer needs to approve nominations.`] };
   }
   const entry = { login: ghUser.login, city, region, added: day(now), by: verified ? "self" : "maintainer", issue };
+  const show = showPrefs(body);
+  if (!show.bio || !show.langs || !show.stars || !show.joined || !show.links) entry.show = show;
   return { status: existing.some((e) => same(e.login, ghUser.login)) ? "updated" : "added", entry, reasons: [] };
 }
 
