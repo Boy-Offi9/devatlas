@@ -55,17 +55,19 @@ const day = (now) => now.toISOString().slice(0, 10);
 export function showPrefs(body) {
   const all = { bio: true, langs: true, stars: true, joined: true, links: true };
   const parts = String(body ?? "").replace(/\r\n/g, "\n").split(/^### +/m);
-  const section = parts.find((p) => /^(what may we show|what to show)/i.test(p));
-  if (!section) return all;
+  const section = parts.find((p) => /^(what may we show)/i.test(p));
+  if (!section) return { ...all, present: false };
   const ticked = (section.match(/^\s*- \[[xX]\] *(.+)$/gm) ?? []).join("\n").toLowerCase();
   const has = (k) => ticked.includes(k);
-  return {
+  const prefs = {
     bio: has("bio"),
     langs: has("language"),
     stars: has("star"),
     joined: has("joined") || has("year"),
     links: has("company") || has("website") || has("link"),
+    present: true,
   };
+  return prefs;
 }
 
 /**
@@ -73,26 +75,42 @@ export function showPrefs(body) {
  * @param approved a maintainer put the `approved` label on the issue
  * @returns {{status: "added"|"updated"|"review"|"rejected", entry?: object, reasons: string[]}}
  */
-export function evaluateAdd({ body, author, ghUser, approved = false, existing = [], issue = 0, now = new Date() }) {
+export function evaluateAdd({ body, author, ghUser, approved = false, existing = [], issue = 0, now = new Date(), allowUpdate = false, openLogins = [] }) {
   const f = parseIssueForm(body);
   const reasons = [];
   const login = normalizeLogin(f["github username"]);
   if (!login) reasons.push("The GitHub username doesn’t look valid. Use just the username, e.g. `octocat`.");
   const city = cleanCity(f["city or town"]);
-  if (!city) reasons.push("Please give a city or town using letters only (up to 60 characters).");
   const region = matchRegion(f["region"]);
-  if (!region) reasons.push("I didn’t recognise that region. Please use one of Ghana’s 16, e.g. `Bono East` (capitals and hyphens don’t matter).");
   if (!checked(f["consent"])) reasons.push("Please tick the box confirming you’re happy for your public GitHub profile to be shown.");
-  if (login && (!ghUser || ghUser.type !== "User")) reasons.push(`There’s no personal GitHub account named \`${login}\`.`);
+  if (reasons.length) return { status: "rejected", reasons };
+
+  if (openLogins.some((l) => same(l, login))) {
+    return { status: "rejected", duplicate: true, reasons: [`There’s already an open request for \`${login}\` — I’ll process that one first. Edit that issue instead of opening a new one.`] };
+  }
+  if (!ghUser || ghUser.type !== "User") reasons.push(`There’s no personal GitHub account named \`${login}\`.`);
+  if (reasons.length) return { status: "rejected", reasons };
+
+  const prior = existing.find((e) => same(e.login, login));
+  const finalCity = city ?? (allowUpdate ? prior?.city : undefined);
+  const finalRegion = region ?? (allowUpdate ? prior?.region : undefined);
+  if (!finalCity) reasons.push(allowUpdate && !prior ? "I couldn’t find an existing entry to update — please give a city or town using letters only (up to 60 characters)." : "Please give a city or town using letters only (up to 60 characters).");
+  if (!finalRegion) reasons.push(allowUpdate && !prior ? "I couldn’t find an existing entry to update — please pick one of Ghana’s 16 regions." : "I didn’t recognise that region. Please use one of Ghana’s 16, e.g. `Bono East` (capitals and hyphens don’t matter).");
   if (reasons.length) return { status: "rejected", reasons };
 
   const verified = same(author, ghUser.login);
   if (!verified && !approved) {
     return { status: "review", reasons: [`Submitted for \`${ghUser.login}\` but opened by \`${author}\`. To keep people from being listed against their will, a maintainer needs to approve nominations.`] };
   }
-  const entry = { login: ghUser.login, city, region, added: day(now), by: verified ? "self" : "maintainer", issue };
+  const entry = { login: ghUser.login, city: finalCity, region: finalRegion, added: day(now), by: verified ? "self" : "maintainer", issue };
   const show = showPrefs(body);
-  if (!show.bio || !show.langs || !show.stars || !show.joined || !show.links) entry.show = show;
+  if (allowUpdate) {
+    // update-me: ticked boxes set prefs; nothing ticked (or no section) keeps whatever they had
+    if (show.present && ["bio", "langs", "stars", "joined", "links"].some((k) => show[k])) entry.show = { bio: show.bio, langs: show.langs, stars: show.stars, joined: show.joined, links: show.links };
+    else if (prior?.show) entry.show = prior.show;
+  } else if (show.present) {
+    entry.show = { bio: show.bio, langs: show.langs, stars: show.stars, joined: show.joined, links: show.links };
+  }
   return { status: existing.some((e) => same(e.login, ghUser.login)) ? "updated" : "added", entry, reasons: [] };
 }
 

@@ -29,6 +29,8 @@ jobs:
         run: |
           mk() { gh label create "$1" --color "$2" --description "$3" --force; }
           mk add-me        1d76db "Request to be listed on devatlas"
+          mk update-me     1d76db "Request to change listing details (city, region, what-to-show)"
+          mk duplicate     e99695 "An open request for this account already exists"
           mk remove-me     d93f0b "Request to be removed from devatlas"
           mk added         0e8a16 "Processed: listed"
           mk removed       5319e7 "Processed: removed and opted out"

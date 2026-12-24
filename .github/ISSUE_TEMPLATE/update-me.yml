@@ -1,0 +1,44 @@
+name: Update my listing
+description: Change your city, region, or what the index shows about you — no re-listing needed.
+labels: ["update-me"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A workflow checks that this issue was opened **by the same account** you're naming —
+        that's the proof it's really you. Leave a field blank to keep its current value.
+  - type: input
+    id: username
+    attributes:
+      label: GitHub username
+      description: The account that's already listed — just the username, no `@`. Must be your own.
+    validations:
+      required: true
+  - type: input
+    id: city
+    attributes:
+      label: New city or town
+      description: Letters only, up to 60 characters — e.g. `Kumasi`. Leave blank to keep your current one.
+  - type: input
+    id: region
+    attributes:
+      label: New region
+      description: One of Ghana's 16 regions, e.g. `Bono East`. Leave blank to keep your current one.
+  - type: checkboxes
+    id: show
+    attributes:
+      label: What may we show?
+      description: Followers and repos always appear — they are what the ranking is built on. Ticking a box here sets your preference; unticked boxes turn that extra off. Leave the whole section blank to keep your current settings.
+      options:
+        - label: My bio
+        - label: My top languages
+        - label: My stars total
+        - label: The year I joined GitHub
+        - label: My company and website
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Consent
+      options:
+        - label: I confirm this is my own account and I'm happy for the listing to be updated as above.
+          required: true

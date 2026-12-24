@@ -178,10 +178,49 @@ describe("region matching is forgiving but never guesses", () => {
 
 describe("showPrefs", () => {
   it("defaults to everything when the section is missing (old issues)", () => {
-    expect(showPrefs("### GitHub username\n\noctocat")).toEqual({ bio: true, langs: true, stars: true, joined: true, links: true });
+    expect(showPrefs("### GitHub username\n\noctocat")).toEqual({ bio: true, langs: true, stars: true, joined: true, links: true, present: false });
   });
   it("only the ticked boxes are allowed", () => {
     const body = "### What may we show?\n\n- [X] My bio\n- [ ] My top languages\n- [x] My stars total\n- [ ] The year I joined GitHub\n- [ ] My company and website\n";
-    expect(showPrefs(body)).toEqual({ bio: true, langs: false, stars: true, joined: false, links: false });
+    expect(showPrefs(body)).toMatchObject({ bio: true, langs: false, stars: true, joined: false, links: false, present: true });
+  });
+});
+
+describe("update-me + duplicate guard", () => {
+  const gh = { login: "octo", type: "User" };
+  const form = (fields) => Object.entries(fields).map(([k, v]) => `### ${k}\n\n${v}`).join("\n\n");
+  const consent = "### consent\n\n- [X] I confirm this is my own account and I'm happy for the listing to be updated as above.";
+
+  it("update-me keeps current city/region when the fields are blank", () => {
+    const r = evaluateAdd({ body: form({ "github username": "octo", "city or town": "", region: "" }) + "\n\n" + consent, author: "octo", ghUser: gh, existing: [{ login: "octo", city: "Wa", region: "Upper West" }], allowUpdate: true });
+    expect(r.status).toBe("updated");
+    expect(r.entry.city).toBe("Wa");
+    expect(r.entry.region).toBe("Upper West");
+  });
+
+  it("update-me applies a new city and region", () => {
+    const r = evaluateAdd({ body: form({ "github username": "octo", "city or town": "Ho", region: "Volta" }) + "\n\n" + consent, author: "octo", ghUser: gh, existing: [{ login: "octo", city: "Wa", region: "Upper West" }], allowUpdate: true });
+    expect(r.entry).toMatchObject({ city: "Ho", region: "Volta" });
+  });
+
+  it("update-me without an existing entry needs the full fields", () => {
+    const r = evaluateAdd({ body: form({ "github username": "octo", "city or town": "", region: "" }) + "\n\n" + consent, author: "octo", ghUser: gh, allowUpdate: true });
+    expect(r.status).toBe("rejected");
+    expect(r.reasons.join(" ")).toContain("couldn’t find an existing entry");
+  });
+
+  it("flags a duplicate when the login already has an open request", () => {
+    const r = evaluateAdd({ body: form({ "github username": "octo", "city or town": "Accra", region: "Greater Accra", consent: "- [X] yes" }), author: "octo", ghUser: gh, openLogins: ["OCTO"] });
+    expect(r.status).toBe("rejected");
+    expect(r.duplicate).toBe(true);
+    expect(r.reasons[0]).toContain("already an open request");
+  });
+
+  it("update-me with no toggles ticked carries over prior show prefs", () => {
+    const prior = { login: "octo", city: "Wa", region: "Upper West", show: { bio: false, langs: true, stars: false, joined: true, links: false } };
+    const body = form({ "github username": "octo", "city or town": "Ho", region: "Volta" }) + "\n\n" +
+      "### What may we show?\n\n- [ ] My bio\n- [ ] My top languages\n\n" + consent;
+    const r = evaluateAdd({ body, author: "octo", ghUser: gh, existing: [prior], allowUpdate: true });
+    expect(r.entry.show).toEqual({ bio: false, langs: true, stars: false, joined: true, links: false });
   });
 });

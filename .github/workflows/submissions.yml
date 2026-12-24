@@ -21,7 +21,7 @@ jobs:
   process:
     # run for add/remove issues; on "labeled" only when a maintainer approves
     if: >
-      (contains(github.event.issue.labels.*.name, 'add-me') || contains(github.event.issue.labels.*.name, 'remove-me'))
+      (contains(github.event.issue.labels.*.name, 'add-me') || contains(github.event.issue.labels.*.name, 'remove-me') || contains(github.event.issue.labels.*.name, 'update-me'))
       && !contains(github.event.issue.labels.*.name, 'added')
       && !contains(github.event.issue.labels.*.name, 'removed')
       && (github.event.action != 'labeled' || github.event.label.name == 'approved')
@@ -61,7 +61,7 @@ jobs:
           LABEL: ${{ steps.run.outputs.label }}
           CLOSE: ${{ steps.run.outputs.close }}
         run: |
-          for l in added removed needs-review rejected approved; do gh label create "$l" --force >/dev/null 2>&1 || true; done
+          for l in added removed needs-review rejected approved duplicate update-me; do gh label create "$l" --force >/dev/null 2>&1 || true; done
           gh issue comment "$NUM" --body-file result.md
           gh issue edit "$NUM" --add-label "$LABEL"
           if [ "$CLOSE" = "true" ]; then gh issue close "$NUM" --reason completed; fi

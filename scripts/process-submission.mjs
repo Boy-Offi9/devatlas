@@ -40,6 +40,25 @@ async function ghRepos(login) {
   } catch { return null; }   // enrichment is best-effort: never block a submission on it
 }
 
+// logins with an OPEN add-me/update-me issue (other than this one) — duplicate guard
+async function openRequestLogins() {
+  try {
+    const repo = env("GITHUB_REPOSITORY");
+    if (!repo) return [];
+    const res = await fetch(`${env("GITHUB_API", "https://api.github.com")}/repos/${repo}/issues?state=open&per_page=100`, {
+      headers: { Accept: "application/vnd.github+json", "User-Agent": "devatlas-submissions", ...(env("GITHUB_TOKEN") ? { Authorization: `Bearer ${env("GITHUB_TOKEN")}` } : {}) },
+    });
+    if (!res.ok) return [];
+    const issues = await res.json();
+    if (!Array.isArray(issues)) return [];
+    return issues
+      .filter((i) => !i.pull_request && i.number !== Number(env("ISSUE_NUMBER", "0")))
+      .filter((i) => (i.labels ?? []).some((l) => ["add-me", "update-me"].includes(l.name)))
+      .map((i) => normalizeLogin(parseIssueForm(i.body ?? "")["github username"]))
+      .filter(Boolean);
+  } catch { return []; }   // the guard is best-effort; never block a submission on it
+}
+
 const MANUAL = "data/manual.json", EXCLUDE = "data/exclude.json";
 let manual = readJSON(MANUAL, []), exclude = readJSON(EXCLUDE, []);
 let status, label, close = false, changed = false, login = "", text = "";
@@ -55,11 +74,16 @@ if (removing) {
     text = `Done — \`${r.login}\` is removed and won’t be listed again, even if your profile mentions Ghana. It disappears from the site on the next deploy. If you ever change your mind, open an “Add me” issue.`;
   } else if (status === "review") {
     label = "needs-review"; text = `${bullets(r.reasons)}\n\nA maintainer will take a look.`;
-  } else { label = "rejected"; text = `I couldn’t process this:\n\n${bullets(r.reasons)}\n\nEdit the issue to fix it and I’ll try again automatically.`; }
+  } else {
+    label = r.duplicate ? "duplicate" : "rejected";
+    text = `I couldn’t process this:\n\n${bullets(r.reasons)}${r.duplicate ? "\n\nOnce the other request is processed, this one can be reopened — or just edit it and I’ll try again." : "\n\nEdit the issue to fix it and I’ll try again automatically."}`;
+  }
 } else {
+  const isUpdate = labels.includes("update-me");
   const candidate = normalizeLogin(parseIssueForm(body)["github username"]);
   const user = candidate ? await ghUser(candidate) : null;
-  const r = evaluateAdd({ body, author, ghUser: user, approved, existing: manual, issue });
+  const openLogins = user ? await openRequestLogins() : [];
+  const r = evaluateAdd({ body, author, ghUser: user, approved, existing: manual, issue, allowUpdate: isUpdate, openLogins });
   status = r.status; login = r.entry?.login ?? candidate ?? "";
   if (r.entry) {
     // keep the shipped copy useful until the next full sweep: store what the
@@ -84,7 +108,7 @@ if (removing) {
     manual = mergeManual(manual, r.entry);
     writeJSON(MANUAL, manual);
     changed = true; close = true; label = "added";
-    text = `Thanks @${r.entry.login}! You’re ${status === "updated" ? "updated" : "on the list"} as **${r.entry.city}, ${r.entry.region}**.\n\nIt goes live on the next deploy (usually a few minutes), and the weekly refresh keeps your followers/repos current. Your profile is shown as “self-added location”.\n\nTo change this, open another “Add me” issue. To leave, open “Remove me”.`;
+    text = `Thanks @${r.entry.login}! You’re ${status === "updated" ? "updated" : "on the list"} as **${r.entry.city}, ${r.entry.region}**${status === "updated" ? " — your details and show-toggles are refreshed" : ""}.\n\nIt goes live on the next deploy (usually a few minutes), and the weekly refresh keeps your followers/repos current. Your profile is shown as “self-added location”.\n\nWant changes later? Open an “Update me” issue — city, region and what-to-show can all be changed. To leave, open “Remove me”.`;
   } else if (status === "review") {
     label = "needs-review"; text = `${bullets(r.reasons)}\n\nA maintainer can add the \`approved\` label to proceed.`;
   } else { label = "rejected"; text = `I couldn’t add this yet:\n\n${bullets(r.reasons)}\n\nEdit the issue to fix it and I’ll try again automatically.`; }
