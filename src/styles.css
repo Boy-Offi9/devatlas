@@ -1,6 +1,7 @@
 /* devatlas — one stylesheet, five themes. A theme is just a block of variables
    on <html data-theme="…">; the globe reads the --g-* ones from here too. */
 :root, [data-theme="paper"] {
+  --gold: #7a5806;
   --ink: #0c0b0e; --ink-2: #3a373f; --ink-3: #77737c;
   --paper: #faf7f2; --line: #e5e0d8; --line-strong: #c9c2b6;
   --accent: #1e90ff; --hot: #e85d1f;
@@ -13,6 +14,7 @@
   --mono: ui-monospace, "JetBrains Mono", Menlo, monospace;
 }
 [data-theme="archive"] {
+  --gold: #7a5806;
   --ink: #2c241a; --ink-2: #5c5040; --ink-3: #94866f;
   --paper: #f5efe2; --line: #ddd2bc; --line-strong: #b8a987;
   --accent: #0e6e5c; --hot: #b45322;
@@ -21,6 +23,7 @@
   --g-ink: #6b5d45; --g-hot: #b45322; --g-line: #d3c7ad; --g-limb: #a6957a;
 }
 [data-theme="night"] {
+  --gold: #b8860b;
   --av-s: 50%; --av-bg: 22%; --av-fg: 76%;
   --ink: #e8e6f0; --ink-2: #b9b5c9; --ink-3: #7d7891;
   --paper: #0b0a12; --line: #232133; --line-strong: #34304a;
@@ -30,6 +33,7 @@
   --g-ink: #8b84b4; --g-hot: #ff7a2f; --g-line: #2f2c47; --g-limb: #4d4870;
 }
 [data-theme="blue"] {
+  --gold: #b8860b;
   --av-s: 50%; --av-bg: 22%; --av-fg: 76%;
   --ink: #dfe7f4; --ink-2: #9fb0cb; --ink-3: #8fa2c4;
   --paper: #070d18; --line: #16233a; --line-strong: #24365a;
@@ -39,6 +43,7 @@
   --g-ink: #4f7bc0; --g-hot: #4d9fff; --g-line: #20355a; --g-limb: #2d4572;
 }
 [data-theme="pink"] {
+  --gold: #b8860b;
   --av-s: 50%; --av-bg: 22%; --av-fg: 76%;
   --ink: #f5e4ec; --ink-2: #cdb2c1; --ink-3: #a88a9c;
   --paper: #120a10; --line: #2a1a24; --line-strong: #41283a;
@@ -372,7 +377,7 @@ html:has(dialog[open]) { overflow: hidden; }
 .btn.primary { justify-content: center; }
 .badges { display: flex; flex-wrap: wrap; gap: 7px; margin: 16px 24px 0; }
 .badges span { font-family: var(--mono); font-size: 11.5px; padding: 4px 10px 4px 8px; border-radius: var(--pill); color: var(--hot); border: 1px solid color-mix(in srgb, var(--hot) 45%, transparent); background: color-mix(in srgb, var(--hot) 9%, transparent); }
-.badges span[data-b="trophy"] { color: #b8860b; border-color: color-mix(in srgb, #b8860b 55%, transparent); background: color-mix(in srgb, #b8860b 12%, transparent); font-weight: 600; }
+.badges span[data-b="trophy"] { color: var(--gold); border-color: color-mix(in srgb, var(--gold) 55%, transparent); background: color-mix(in srgb, var(--gold) 12%, transparent); font-weight: 600; }
 .badges span[data-b="medal"] { font-weight: 600; }
 .chips span svg, .facts svg { opacity: .65; flex: none; }
 .facts span, .facts a { gap: 8px; }

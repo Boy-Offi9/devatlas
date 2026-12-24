@@ -10,7 +10,7 @@ ranked by region from public GitHub data. No backend, no sign-in, no tracking.
 Spin the globe, click Ghana to zoom in, pick a region, tap anyone for their stat card.
 
 Only the national-context tab is country-agnostic today (it reads any Innovation Graph
-economy: `ECONOMY=KE npm run context`). The index itself — the indexer's city list, the globe's
+economy: `ECONOMY=KE npm run context`). The index itself — the indexer’s city list, the globe’s
 outline and region centres, the region names — is Ghana-specific, so widening it to another
 country means adding all of those; the roadmap lives in [`docs/research.md`](docs/research.md).
 
@@ -79,7 +79,9 @@ Maintainer setup (once):
    the workflow to push (it commits `data/*.json` directly), or the commit step will fail.
 2. If your repo isn’t `Boy-Offi9/devatlas`, set `VITE_SUBMIT_REPO=owner/repo` in your build environment
    (Vercel → Environment Variables) so the form links to the right place.
-3. Labels (`added`, `removed`, `needs-review`, `rejected`, `approved`) are created automatically.
+3. Run **Actions → ensure labels → Run workflow** once. GitHub only applies a label from an issue form if it already
+   exists, and the submissions workflow only starts for issues labelled `add-me` / `remove-me` — so without this, the first
+   “Add me” issue would be silently ignored. (It also creates `added`, `removed`, `needs-review`, `rejected`, `approved`.)
 
 Safety: issue text is untrusted. It reaches `scripts/process-submission.mjs` only via environment variables,
 is validated in `scripts/lib/submission.mjs`, and only validated values are written. The login/city rules are

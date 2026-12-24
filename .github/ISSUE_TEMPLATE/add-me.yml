@@ -26,7 +26,7 @@ body:
     id: region
     attributes:
       label: Region
-      description: One of Ghana's 16 regions, e.g. `Bono East` — usually filled in for you from your city. A typo gets the issue rejected with a note, so copy the name exactly.
+      description: One of Ghana's 16 regions, e.g. `Bono East` — usually filled in for you from your city. Capitals and hyphens don't matter; if it still isn't recognised, the bot replies with what to fix.
     validations:
       required: true
   - type: checkboxes

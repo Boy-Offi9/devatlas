@@ -6,7 +6,7 @@ import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, existsSync } from 
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { promisify } from "node:util";
-import { REGIONS, applyRemoval, cleanCity, evaluateAdd, evaluateRemove, mergeManual, normalizeLogin, parseIssueForm, validLogin } from "./lib/submission.mjs";
+import { REGIONS, matchRegion, applyRemoval, cleanCity, evaluateAdd, evaluateRemove, mergeManual, normalizeLogin, parseIssueForm, validLogin } from "./lib/submission.mjs";
 
 const run = promisify(execFile);
 const cases = JSON.parse(readFileSync(new URL("./submission-cases.json", import.meta.url), "utf8"));
@@ -156,5 +156,22 @@ describe("scripts/process-submission.mjs end to end", () => {
   it("won’t let someone opt out another person", async () => {
     const r = await go({ body: "### GitHub username\n\nama", labels: ["remove-me"], author: "mallory" });
     expect(r.outputs).toMatchObject({ status: "review", changed: "false" }); expect(r.exclude).toBeNull();
+  });
+});
+
+describe("region matching is forgiving but never guesses", () => {
+  it.each([["bono east", "Bono East"], ["BONO-EAST", "Bono East"], ["  Bono   East ", "Bono East"], ["Northern Region", "Northern"],
+    ["NorthEast", "North East"], ["north-east", "North East"], ["greater accra", "Greater Accra"], ["Western north", "Western North"], ["Oti region", "Oti"]])("%s → %s", (raw, want) => {
+    expect(matchRegion(raw)).toBe(want);
+  });
+  it("keeps similar names apart", () => {
+    expect(matchRegion("Bono")).toBe("Bono"); expect(matchRegion("Western")).toBe("Western");
+    expect(matchRegion("North")).toBeUndefined();            // could be Northern or North East — don’t guess
+    expect(matchRegion("Narnia")).toBeUndefined(); expect(matchRegion("")).toBeUndefined(); expect(matchRegion(undefined)).toBeUndefined();
+  });
+  it("evaluateAdd stores the canonical name, not what was typed", () => {
+    const body = "### GitHub username\n\nama\n\n### City or town\n\nTechiman\n\n### Region\n\nbono-east\n\n### Consent\n\n- [x] ok";
+    const r = evaluateAdd({ body, author: "ama", ghUser: { login: "ama", type: "User" } });
+    expect(r.status).toBe("added"); expect(r.entry.region).toBe("Bono East");
   });
 });

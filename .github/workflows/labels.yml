@@ -1,0 +1,37 @@
+# Creates (or refreshes) the labels the submission workflow depends on.
+#
+# GitHub only applies a label from an issue form if it ALREADY EXISTS in the repo, and the
+# submissions workflow only starts for issues carrying `add-me` / `remove-me` — so without these
+# labels the very first "Add me" issue would be ignored. Runs on pushes that touch the templates
+# or workflows, and on demand (Actions → ensure labels → Run workflow).
+name: ensure labels
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/ISSUE_TEMPLATE/**"
+      - ".github/workflows/labels.yml"
+      - ".github/workflows/submissions.yml"
+
+permissions:
+  issues: write
+
+jobs:
+  labels:
+    runs-on: ubuntu-latest
+    steps:
+      - name: create / update labels
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          mk() { gh label create "$1" --color "$2" --description "$3" --force; }
+          mk add-me        1d76db "Request to be listed on devatlas"
+          mk remove-me     d93f0b "Request to be removed from devatlas"
+          mk added         0e8a16 "Processed: listed"
+          mk removed       5319e7 "Processed: removed and opted out"
+          mk needs-review  fbca04 "Opened by someone other than the account — maintainer decides"
+          mk rejected      b60205 "Couldn’t process — see the bot’s comment"
+          mk approved      0e8a16 "Maintainer approval for a nomination"

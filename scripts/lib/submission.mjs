@@ -5,6 +5,12 @@ import { readFileSync } from "node:fs";
 
 export const REGIONS = JSON.parse(readFileSync(new URL("../../data/regions.json", import.meta.url), "utf8"));
 
+// GitHub can’t prefill a dropdown from a link, so the region arrives as free text. Be forgiving about
+// case, hyphens, spacing and a trailing "Region" ("bono-east", "NORTHERN REGION", "NorthEast") but
+// never guess: it must still equal exactly one of the 16 names once normalised.
+const regionKey = (s) => String(s ?? "").toLowerCase().replace(/\bregion\b/g, " ").replace(/[^a-z]+/g, "");
+export const matchRegion = (raw) => { const k = regionKey(raw); return k ? REGIONS.find((r) => regionKey(r) === k) : undefined; };
+
 // GitHub usernames: alphanumerics and single hyphens, no leading/trailing hyphen, ≤39 chars.
 const LOGIN_RE = /^[A-Za-z0-9](?:-?[A-Za-z0-9])*$/;
 export const validLogin = (s) => s.length >= 1 && s.length <= 39 && LOGIN_RE.test(s);
@@ -54,8 +60,8 @@ export function evaluateAdd({ body, author, ghUser, approved = false, existing =
   if (!login) reasons.push("The GitHub username doesn’t look valid. Use just the username, e.g. `octocat`.");
   const city = cleanCity(f["city or town"]);
   if (!city) reasons.push("Please give a city or town using letters only (up to 60 characters).");
-  const region = REGIONS.find((r) => r === f["region"]);
-  if (!region) reasons.push("Please pick one of Ghana’s 16 regions.");
+  const region = matchRegion(f["region"]);
+  if (!region) reasons.push("I didn’t recognise that region. Please use one of Ghana’s 16, e.g. `Bono East` (capitals and hyphens don’t matter).");
   if (!checked(f["consent"])) reasons.push("Please tick the box confirming you’re happy for your public GitHub profile to be shown.");
   if (login && (!ghUser || ghUser.type !== "User")) reasons.push(`There’s no personal GitHub account named \`${login}\`.`);
   if (reasons.length) return { status: "rejected", reasons };
